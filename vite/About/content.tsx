@@ -88,7 +88,7 @@ export const content: Array<AboutItemContent> = [
         <p>
           For every new campaign we do, we want to excel and improve on the
           previous one – we decided to take a break and are considering a new
-          campaign for 2025!
+          campaign for 2026!
         </p>
       </div>
     ),
