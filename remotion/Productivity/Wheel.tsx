@@ -11,7 +11,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { FPS } from "../Issues/make-ufo-positions";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { PANE_TEXT_COLOR } from "../TopLanguages/Pane";
 
 const wheelSpring = ({
@@ -49,6 +49,7 @@ export const Wheel: React.FC<{
   readonly delay: number;
   readonly soundDelay: number;
 }> = ({ value, values, radius, renderLabel, delay, soundDelay }) => {
+  const isMobilePreview = useIsMobilePreview();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -66,7 +67,7 @@ export const Wheel: React.FC<{
         perspective: 10000,
       }}
     >
-      {isMobileDevice() ? null : (
+      {isMobilePreview ? null : (
         <Sequence from={soundDelay}>
           <Audio src={staticFile("stop.mp3")} volume={0.3} />
         </Sequence>

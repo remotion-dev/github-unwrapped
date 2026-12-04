@@ -14,7 +14,7 @@ import { rocketSchema } from "../../src/config";
 import { Gradient } from "../Gradients/NativeGradient";
 import { Noise } from "../Noise";
 import { accentColorToGradient } from "../Opening/TitleImage";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { TopLanguagesRocket } from "./Rocket";
 import { TitleCardOctocat } from "./TitleCardOctocat";
 import { TopLanguagesTitle } from "./TopLanguagesTitle";
@@ -36,6 +36,7 @@ export const TopLanguagesTitleCard: React.FC<
   randomizePlanetSeed,
   randomizeOctocatSeed,
 }) => {
+  const isMobilePreview = useIsMobilePreview();
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const hide = interpolate(
@@ -57,7 +58,7 @@ export const TopLanguagesTitleCard: React.FC<
         transform: `scale(${scale})`,
       }}
     >
-      {isMobileDevice() ? null : (
+      {isMobilePreview ? null : (
         <Audio
           trimBefore={20}
           src={staticFile("second-whoosh.mp3")}
