@@ -7,7 +7,6 @@ import {
   executeGitHubGraphQlQuery,
   fetchGitHubGraphQlData,
 } from "./fetch-stats.js";
-import { getMorePullRequests } from "./get-more-pull-requests.js";
 import { getMoreStars } from "./get-more-stars.js";
 import type { BaseQueryResponse } from "./queries/base.query.js";
 import { baseQuery } from "./queries/base.query.js";
@@ -50,11 +49,10 @@ export const getStatsFromGitHub = async ({
     return baseData;
   }
 
-  const [commits, morePullRequests, stars, issues] = await Promise.all([
+  const [commits, stars, counts] = await Promise.all([
     username
       ? getALotOfGithubCommits(username, token)
       : getALotOfGithubCommits(baseData.login, token),
-    getMorePullRequests({ username, token }),
     getMoreStars({ token, username }),
     fetchGitHubGraphQlData({
       token,
@@ -141,13 +139,13 @@ export const getStatsFromGitHub = async ({
 
   return {
     longestStreak,
-    totalPullRequests: morePullRequests.length,
+    totalPullRequests: counts.pullRequests.issueCount,
     topLanguages,
     totalStars: stars.length,
     totalContributions:
       baseData.contributionsCollection.contributionCalendar.totalContributions,
-    closedIssues: issues.closedIssues.issueCount,
-    openIssues: issues.openIssues.issueCount,
+    closedIssues: counts.closedIssues.issueCount,
+    openIssues: counts.openIssues.issueCount,
     fetchedAt,
     loggedInWithGitHub,
     username: baseData.login,
