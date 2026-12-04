@@ -27,7 +27,6 @@ for (let i = 1; i <= count; i++) {
       memorySizeInMb: RAM,
       timeoutInSeconds: TIMEOUT,
       region,
-      enableV5Runtime: true,
     });
     console.log(
       `  ${
