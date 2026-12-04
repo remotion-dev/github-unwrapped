@@ -1,17 +1,11 @@
 import { YEAR_TO_REVIEW } from "../year.js";
 
 export const baseQuery = `
-openIssues: issues(filterBy: {since: "${YEAR_TO_REVIEW}-01-01T00:00:00.000Z"}, states: OPEN) {
-	totalCount
-}
-closedIssues: issues(filterBy: {since: "${YEAR_TO_REVIEW}-01-01T00:00:00.000Z"}, states: CLOSED) {
-	totalCount
-}
 avatarUrl
 login
 contributionsCollection(
 	from: "${YEAR_TO_REVIEW}-01-01T00:00:00.000Z"
-	to: "${YEAR_TO_REVIEW + 1}-01-01T00:00:00.000Z"
+	to: "${YEAR_TO_REVIEW}-12-31T23:59:59.999Z"
 ) {
 	totalCommitContributions
 	restrictedContributionsCount
@@ -66,8 +60,6 @@ contributionsCollection(
 `;
 
 export type BaseQueryResponse = {
-  openIssues: { totalCount: number };
-  closedIssues: { totalCount: number };
   avatarUrl: string;
   login: string;
   contributionsCollection: {

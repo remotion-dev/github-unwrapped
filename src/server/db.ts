@@ -3,6 +3,7 @@ import type { ObjectId, WithId } from "mongodb";
 import { MongoClient } from "mongodb";
 import type { ProfileStats, Rocket } from "../config.js";
 import { backendCredentials } from "../helpers/domain.js";
+import { YEAR_TO_REVIEW } from "./year.js";
 
 type EmailCollection = {
   email: string;
@@ -50,7 +51,9 @@ export type Render = {
 
 const getRendersCollection = async () => {
   const client = await clientPromise;
-  return client.db(backendCredentials().DB_NAME).collection<Render>("renders");
+  return client
+    .db(backendCredentials().DB_NAME)
+    .collection<Render>(`renders-${YEAR_TO_REVIEW}`);
 };
 
 export type ResetRequest = {
@@ -61,7 +64,7 @@ const getResetCollection = async () => {
   const client = await clientPromise;
   return client
     .db(backendCredentials().DB_NAME)
-    .collection<ResetRequest>("reset");
+    .collection<ResetRequest>(`reset-${YEAR_TO_REVIEW}`);
 };
 
 type ProfileSchema =
@@ -79,7 +82,7 @@ const getStatsCollection = async () => {
   const client = await clientPromise;
   return client
     .db(backendCredentials().DB_NAME)
-    .collection<ProfileSchema>("stats");
+    .collection<ProfileSchema>(`stats-${YEAR_TO_REVIEW}`);
 };
 
 const dbEmailCollection = async () => {
@@ -93,14 +96,14 @@ const getOgImageCollection = async () => {
   const client = await clientPromise;
   return client
     .db(backendCredentials().DB_NAME)
-    .collection<OgImageCollection>("ogimage");
+    .collection<OgImageCollection>(`ogimage-${YEAR_TO_REVIEW}`);
 };
 
 const getIgStoryImageCollection = async () => {
   const client = await clientPromise;
   return client
     .db(backendCredentials().DB_NAME)
-    .collection<InstagramStoryCollection>("igstories");
+    .collection<InstagramStoryCollection>(`igstories-${YEAR_TO_REVIEW}`);
 };
 
 export const getNumberOfRenders = async () => {

@@ -6,6 +6,7 @@ starredRepositories(first:100,${
     totalCount
     pageInfo {
         endCursor
+        hasNextPage
     }
     edges {
         starredAt
@@ -23,7 +24,8 @@ export type StarredReposQueryResponse = {
   starredRepositories: {
     totalCount: number;
     pageInfo: {
-      endCursor: string;
+      endCursor: string | null;
+      hasNextPage: boolean;
     };
     edges: Array<{
       starredAt: string;
