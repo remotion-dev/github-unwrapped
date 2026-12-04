@@ -45,6 +45,7 @@ export const FloatingOctocat: React.FC<{}> = () => {
   if (!angle) {
     return null;
   }
+
   const angleInRadians = Math.atan2(angle.y, angle.x);
 
   return (
