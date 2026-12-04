@@ -2,7 +2,6 @@
 import React from "react";
 import * as Sentry from "@sentry/node";
 import { renderToString } from "react-dom/server";
-import { getRandomGithubToken } from "./github-token.js";
 import { backendCredentials } from "../helpers/domain.js";
 import { getStatsFromGitHubOrCache } from "./get-stats-from-github-or-cache.js";
 import { sendDiscordMessage } from "./discord.js";
@@ -55,7 +54,7 @@ const makeAppHead = async (
 
   const stats = await getStatsFromGitHubOrCache({
     username,
-    token: getRandomGithubToken(),
+    token: backendCredentials().GITHUB_TOKEN_1,
     refreshCache: false,
   });
 

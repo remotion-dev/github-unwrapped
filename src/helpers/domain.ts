@@ -41,12 +41,7 @@ const parseBackendCredentials = () => {
       DB_HOST: z.string(),
       DISCORD_CHANNEL: z.string(),
       DISCORD_TOKEN: z.string(),
-      GITHUB_TOKEN_1: z.string(),
-      GITHUB_TOKEN_2: z.string(),
-      GITHUB_TOKEN_3: z.string(),
-      GITHUB_TOKEN_4: z.string(),
-      GITHUB_TOKEN_5: z.string(),
-      GITHUB_TOKEN_6: z.string(),
+      GITHUB_TOKEN_1: z.string().trim().min(1),
       SENTRY_DSN: z.string(),
     })
     .parse(process.env);

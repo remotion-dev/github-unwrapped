@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { StatsRequest } from "../config.js";
+import { backendCredentials } from "../helpers/domain.js";
 import {
   clearIgStoriesForUsername,
   clearOgImagesForUsername,
@@ -9,7 +10,6 @@ import {
 } from "./db.js";
 import { sendDiscordMessage } from "./discord.js";
 import { getStatsFromGitHubOrCache } from "./get-stats-from-github-or-cache.js";
-import { getRandomGithubToken } from "./github-token.js";
 
 export const fetchGitHubGraphQlData = async ({
   token,
@@ -26,9 +26,15 @@ export const fetchGitHubGraphQlData = async ({
       "content-type": "application/json",
     },
   });
+  if (res.status === 401) {
+    throw new Error(
+      "GitHub could not authenticate the request for your stats. Please try again later.",
+    );
+  }
+
   const rateLimit = res.headers.get("x-ratelimit-remaining");
 
-  if (Number(rateLimit) < 1000) {
+  if (rateLimit && Number(rateLimit) < 1000) {
     sendDiscordMessage(`Rate limit remaining: ${rateLimit}`);
   }
 
@@ -79,7 +85,7 @@ export const statsEndPoint = async (request: Request, response: Response) => {
 
     await getStatsFromGitHubOrCache({
       username,
-      token: getRandomGithubToken(),
+      token: backendCredentials().GITHUB_TOKEN_1,
       refreshCache,
     });
 

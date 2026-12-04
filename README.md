@@ -34,7 +34,7 @@ Feel free to fork and use this repository as a template! Note the legal disclaim
    Note that some AWS regions are disabled by default. [If you get an error, enable them or limit yourself to only default ones.](https://remotion.dev/docs/lambda/troubleshooting/security-token)
 
 5. For caching the videos and GitHub API responses, set up a MongoDB (we use a free MongoDB Atlas Cloud instance) to save the videos. Set the connection string by filling out the values in `.env`.
-6. For fetching data from GitHub, create a personal access token in your user settings (no need to grant any scopes, the GraphQL API needs to be authenticated to get public information) and set it as `GITHUB_TOKEN_1`. Adding more tokens `GITHUB_TOKEN_2` etc. will rotate the personal access tokens.
+6. Create a fine-grained personal access token in your GitHub settings. Select **Public repositories (read-only)** under **Repository access**, leave additional permissions unset, and set `GITHUB_TOKEN_1` to the token.
 7. Provide `DISCORD_CHANNEL` and `DISCORD_TOKEN` values to send monitoring logs to Discord.
 8. Add a `SENTRY_DSN` environment variable to get error reports.
 
