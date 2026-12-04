@@ -1,8 +1,8 @@
+import { Audio } from "@remotion/media";
 import React, { useMemo } from "react";
 import type { CalculateMetadataFunction } from "remotion";
 import {
   AbsoluteFill,
-  Audio,
   Easing,
   interpolate,
   Sequence,
@@ -15,7 +15,7 @@ import { rocketSchema } from "../../src/config";
 import { VIDEO_FPS } from "../../types/constants";
 import { Gradient } from "../Gradients/NativeGradient";
 import { Noise } from "../Noise";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { Poof, POOF_DURATION } from "../Poof";
 import {
   WIGGLE_EXIT_DURATION,
@@ -91,6 +91,7 @@ export const Issues: React.FC<z.infer<typeof issuesSchema>> = ({
   openIssues,
   rocket,
 }) => {
+  const isMobilePreview = useIsMobilePreview();
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const totalIssues = openIssues + closedIssues;
@@ -281,7 +282,7 @@ export const Issues: React.FC<z.infer<typeof issuesSchema>> = ({
           return (
             // eslint-disable-next-line react/no-array-index-key
             <Sequence key={i} from={audioHit.delay}>
-              {isMobileDevice() ? null : <Audio src={audioHit.source} />}
+              {isMobilePreview ? null : <Audio src={audioHit.source} />}
             </Sequence>
           );
         })}

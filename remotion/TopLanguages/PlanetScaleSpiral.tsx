@@ -1,7 +1,7 @@
+import { Audio } from "@remotion/media";
 import React, { useMemo } from "react";
 import {
   AbsoluteFill,
-  Audio,
   Easing,
   Sequence,
   interpolate,
@@ -11,7 +11,7 @@ import {
 import { z } from "zod";
 import { cornerType, languageSchema, rocketSchema } from "../../src/config";
 import { Gradient } from "../Gradients/NativeGradient";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { LanguageDescription } from "./LanguageDescription";
 import { PlanetScaleSpiralWhole } from "./PlanetScaleSpiralWhole";
 import { computePlanetInfo } from "./constants";
@@ -36,6 +36,7 @@ export const PlanetScaleSpiral: React.FC<z.infer<typeof spiralSchema>> = ({
   position,
   rocket,
 }) => {
+  const isMobilePreview = useIsMobilePreview();
   const frame = useCurrentFrame();
 
   const zoomOutProgress = interpolate(frame, [0, 80], [0, 1], {
@@ -60,10 +61,10 @@ export const PlanetScaleSpiral: React.FC<z.infer<typeof spiralSchema>> = ({
 
   return (
     <AbsoluteFill>
-      {isMobileDevice() ? null : (
-        <Audio startFrom={30} src={staticFile("fly-in-circles.mp3")} />
+      {isMobilePreview ? null : (
+        <Audio trimBefore={30} src={staticFile("fly-in-circles.mp3")} />
       )}
-      {isMobileDevice() ? null : (
+      {isMobilePreview ? null : (
         <Sequence from={35}>
           <Audio src={staticFile("third-whoosh.mp3")} />
         </Sequence>

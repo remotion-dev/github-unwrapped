@@ -1,7 +1,7 @@
+import { Audio } from "@remotion/media";
 import React, { useMemo } from "react";
 import {
   AbsoluteFill,
-  Audio,
   Easing,
   Sequence,
   interpolate,
@@ -12,7 +12,7 @@ import {
 import { z } from "zod";
 import { Gradient } from "../Gradients/NativeGradient";
 import { accentColorToGradient } from "../Opening/TitleImage";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { PATHS_COMP_HEIGHT } from "./Path";
 import { WholePaths } from "./WholePaths";
 import { ANIMATE_OUT_DURATION_PR, animateOutPullRequest } from "./animate-out";
@@ -29,6 +29,7 @@ export const PULL_REQUESTS_DURATION = 260;
 export const PullRequests: React.FC<z.infer<typeof pullRequestsSchema>> = ({
   totalPullRequests,
 }) => {
+  const isMobilePreview = useIsMobilePreview();
   const initialOffset = PATHS_COMP_HEIGHT - endHeight;
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -64,10 +65,10 @@ export const PullRequests: React.FC<z.infer<typeof pullRequestsSchema>> = ({
         transform: `scale(${scaleDivided + scale}) translateY(${translateY}px)`,
       }}
     >
-      {isMobileDevice() ? null : (
-        <Audio startFrom={40} src={staticFile("reverb.mp3")} />
+      {isMobilePreview ? null : (
+        <Audio trimBefore={40} src={staticFile("reverb.mp3")} />
       )}
-      {isMobileDevice() && extraPaths > 0 ? null : (
+      {isMobilePreview && extraPaths > 0 ? null : (
         <Sequence from={175}>
           <Audio src={staticFile("weigh.mp3")} volume={0.6} />
         </Sequence>

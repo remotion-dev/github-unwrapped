@@ -1,3 +1,5 @@
+import { useRemotionEnvironment } from "remotion";
+
 export const isWebkit = () => {
   if (typeof window === "undefined") {
     return false;
@@ -18,4 +20,9 @@ export const isMobileDevice = () => {
     (isWebkit() && isIpadIPodIPhone) ||
     window.navigator.userAgent.includes("Android")
   );
+};
+
+export const useIsMobilePreview = () => {
+  const { isRendering } = useRemotionEnvironment();
+  return !isRendering && isMobileDevice();
 };

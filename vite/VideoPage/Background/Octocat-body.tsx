@@ -14,6 +14,9 @@ export const OctocatBody: React.FC<{
   const endPosition = getPointAtLength(d, length);
 
   const currentPosition = getPointAtLength(d, length * progress);
+  if (!currentPosition || !endPosition) {
+    return null;
+  }
 
   const offsetX = currentPosition.x - endPosition.x;
   const offsetY = currentPosition.y - endPosition.y;

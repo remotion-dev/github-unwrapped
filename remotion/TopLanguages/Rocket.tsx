@@ -1,4 +1,3 @@
-import { getPointAtLength } from "@remotion/paths";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import type { Rocket } from "../../src/config";
 import { TRANSFORM_PATH_X, TRANSFORM_PATH_Y } from "../../types/constants";
@@ -7,7 +6,6 @@ import {
   PLANET_1_POSITION,
   PLANET_2_POSITION,
   PLANET_3_POSITION,
-  complexCurvePathLength,
   firstPushEnd,
   fourthPushEnd,
   fourthPushStart,
@@ -68,12 +66,10 @@ export const TopLanguagesRocket: React.FC<{
   const frame = useCurrentFrame();
   const newRate = getNewRate(frame);
 
-  const point = getPointAtLength(newPath, complexCurvePathLength * newRate);
+  const { angleInDegrees, offset } = moveAlongLine(newPath, newRate);
 
-  const { angleInDegrees } = moveAlongLine(newPath, newRate);
-
-  const rocketX = point.x - TL_ROCKET_WIDTH / 2;
-  const rocketY = point.y - TL_ROCKET_HEIGHT / 2;
+  const rocketX = offset.x - TL_ROCKET_WIDTH / 2;
+  const rocketY = offset.y - TL_ROCKET_HEIGHT / 2;
 
   return (
     <AbsoluteFill

@@ -1,13 +1,13 @@
+import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
-  Audio,
   spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 import type { Hour, ProductivityPerHour, Weekday } from "../../src/config";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { PANE_BACKGROUND } from "../TopLanguages/Pane";
 import { TopDay } from "./TopDay";
 
@@ -123,13 +123,14 @@ export const getProductivityAssetToPrefetch = () => {
 };
 
 export const Productivity: React.FC<Props> = ({ graphData, weekday, hour }) => {
+  const isMobilePreview = useIsMobilePreview();
   return (
     <AbsoluteFill
       style={{
         display: "flex",
       }}
     >
-      {isMobileDevice() ? null : <Audio src={DECELERATE_SOUND} volume={0.8} />}
+      {isMobilePreview ? null : <Audio src={DECELERATE_SOUND} volume={0.8} />}
       <TopDay
         values={[
           "Monday",

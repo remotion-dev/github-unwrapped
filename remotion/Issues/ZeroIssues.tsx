@@ -1,7 +1,7 @@
+import { Audio } from "@remotion/media";
 import React from "react";
 import {
   AbsoluteFill,
-  Audio,
   Sequence,
   interpolate,
   spring,
@@ -9,7 +9,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { Poof } from "../Poof";
 import { UfoSvg } from "./UfoSvg";
 
@@ -62,6 +62,7 @@ const UfoPosition: React.FC<{
 };
 
 export const ZeroIssues: React.FC = () => {
+  const isMobilePreview = useIsMobilePreview();
   const frame = useCurrentFrame();
 
   const opacity = interpolate(
@@ -99,7 +100,7 @@ export const ZeroIssues: React.FC = () => {
       >
         I take no issue with that.
       </div>
-      {isMobileDevice() ? null : (
+      {isMobilePreview ? null : (
         <Sequence from={90 - 5}>
           <Audio volume={0.5} src={staticFile("ufo-explode-1.mp3")} />
         </Sequence>

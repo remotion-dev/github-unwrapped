@@ -1,7 +1,7 @@
 /* eslint-disable react/no-array-index-key */
+import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
-  Audio,
   Easing,
   Img,
   Sequence,
@@ -18,7 +18,7 @@ import { YEAR_TO_REVIEW } from "../../src/helpers/year";
 import { Gradient } from "../Gradients/NativeGradient";
 import { FPS } from "../Issues/make-ufo-positions";
 import { accentColorToGradient } from "../Opening/TitleImage";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { PaneEffect } from "../PaneEffect";
 import { PANE_BACKGROUND } from "../TopLanguages/Pane";
 import * as FrontRocketSource from "../TopLanguages/svgs/FrontRocketSource";
@@ -138,6 +138,7 @@ export const ContributionsScene: React.FC<{
   readonly planet: Planet;
   readonly username: string;
 }> = ({ contributionData, total, rocket, planet, username, longestStreak }) => {
+  const isMobilePreview = useIsMobilePreview();
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -192,9 +193,12 @@ export const ContributionsScene: React.FC<{
       </AbsoluteFill>
 
       <AbsoluteFill>
-        {isMobileDevice() ? null : (
+        {isMobilePreview ? null : (
           <Sequence>
-            <Audio startFrom={10} src={staticFile("contribution-rocket.mp3")} />
+            <Audio
+              trimBefore={10}
+              src={staticFile("contribution-rocket.mp3")}
+            />
           </Sequence>
         )}
         {frame > 80 && <PlanetEntrance planet={planet} frame={frame} />}
