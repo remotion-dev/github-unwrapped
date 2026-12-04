@@ -26,7 +26,7 @@ import {
   OPENING_SCENE_OUT_OVERLAP,
   OpeningScene,
 } from "./Opening";
-import { isMobileDevice } from "./Opening/devices";
+import { useIsMobilePreview } from "./Opening/devices";
 import {
   StarsAndProductivity,
   getStarsAndProductivityDuration,
@@ -138,6 +138,7 @@ export const Main: React.FC<Schema> = ({
   totalContributions,
   longestStreak,
 }) => {
+  const isMobilePreview = useIsMobilePreview();
   const { durationInFrames } = useVideoConfig();
 
   const soundTrack = useMemo(() => {
@@ -229,7 +230,7 @@ export const Main: React.FC<Schema> = ({
           <EndScene planet={planet} rocket={rocket} />
         </Series.Sequence>
       </Series>
-      {isMobileDevice() ? null : (
+      {isMobilePreview ? null : (
         <Sequence from={durationInFrames - 230}>
           <Audio trimBefore={170} src={staticFile("landing.mp3")} />
         </Sequence>
