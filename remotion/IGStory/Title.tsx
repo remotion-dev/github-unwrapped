@@ -1,4 +1,5 @@
 import { Img } from "remotion";
+import { getAvatarImage } from "../Opening/TitleImage";
 import { PANE_TEXT_COLOR } from "../TopLanguages/Pane";
 
 export const Title: React.FC<{
@@ -24,7 +25,7 @@ export const Title: React.FC<{
       }}
     >
       <Img
-        src={`https://github.com/${login}.png`}
+        src={getAvatarImage(login)}
         crossOrigin="anonymous"
         style={{
           width: 60,

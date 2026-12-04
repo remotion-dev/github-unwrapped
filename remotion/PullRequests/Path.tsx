@@ -72,7 +72,7 @@ export const Path: React.FC<{
           strokeMiterlimit="10"
         />
       </svg>
-      {hideDot ? null : (
+      {hideDot || !pointAtLength ? null : (
         <Img
           style={{
             height: 100,

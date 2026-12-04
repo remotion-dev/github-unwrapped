@@ -63,10 +63,10 @@ export const LandingRocket: React.FC<{
           }}
         >
           <Video
+            objectFit="fill"
             style={{
               width: height,
               height: 100,
-              objectFit: "fill",
               transform: `rotate(-90deg)`,
               marginTop: -500 + marginTop,
               marginLeft: 20,

@@ -1,4 +1,4 @@
-import { getLength, scalePath, translatePath } from "@remotion/paths";
+import { scalePath, translatePath } from "@remotion/paths";
 import { getContrast } from "polished/";
 import { staticFile } from "remotion";
 import type { z } from "zod";
@@ -35,7 +35,6 @@ export const newPath = translatePath(
   -300,
   0,
 );
-export const complexCurvePathLength = getLength(newPath);
 
 const LanguageOptions = LanguagesEnum.options;
 type LanguageEnumType = (typeof LanguageOptions)[number];

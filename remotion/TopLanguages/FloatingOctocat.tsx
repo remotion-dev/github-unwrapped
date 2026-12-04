@@ -14,6 +14,7 @@ export const FloatingOctocat: React.FC<{}> = () => {
     frame,
     config: {
       damping: 200,
+      overshootClamping: true,
     },
     durationRestThreshold: 0.00001,
     durationInFrames: 100,
@@ -41,6 +42,9 @@ export const FloatingOctocat: React.FC<{}> = () => {
   });
 
   const angle = getTangentAtLength(d, getLength(d) * progress);
+  if (!angle) {
+    return null;
+  }
   const angleInRadians = Math.atan2(angle.y, angle.x);
 
   return (

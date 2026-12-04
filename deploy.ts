@@ -7,7 +7,7 @@ import {
 } from "@remotion/lambda";
 import dotenv from "dotenv";
 import path from "path";
-import { RAM, SITE_NAME, TIMEOUT } from "./src/config";
+import { DISK, RAM, SITE_NAME, TIMEOUT } from "./src/config";
 import { getAccountCount } from "./src/helpers/get-account-count";
 import { setEnvForKey } from "./src/helpers/set-env-for-key";
 
@@ -22,10 +22,10 @@ for (let i = 1; i <= count; i++) {
     console.log(`Deploying to ${region} in account ${i}`);
     const { functionName, alreadyExisted } = await deployFunction({
       createCloudWatchLogGroup: true,
+      diskSizeInMb: DISK,
       memorySizeInMb: RAM,
       timeoutInSeconds: TIMEOUT,
       region,
-      enableV5Runtime: true,
     });
     console.log(
       `  ${
