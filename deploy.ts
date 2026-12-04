@@ -3,12 +3,12 @@ import {
   deploySite,
   getAwsClient,
   getOrCreateBucket,
-  getRegions,
 } from "@remotion/lambda";
 import dotenv from "dotenv";
 import path from "path";
 import { DISK, RAM, TIMEOUT } from "./src/config";
 import { getAccountCount } from "./src/helpers/get-account-count";
+import { renderRegions } from "./src/helpers/render-regions";
 import { setEnvForKey } from "./src/helpers/set-env-for-key";
 import { SITE_NAME } from "./src/helpers/year";
 
@@ -18,7 +18,7 @@ const count = getAccountCount();
 console.log(`Found ${count} accounts. Deploying...`);
 
 for (let i = 1; i <= count; i++) {
-  for (const region of getRegions()) {
+  for (const region of renderRegions) {
     setEnvForKey(i);
     console.log(`Deploying to ${region} in account ${i}`);
     const { functionName, alreadyExisted } = await deployFunction({
@@ -27,6 +27,7 @@ for (let i = 1; i <= count; i++) {
       memorySizeInMb: RAM,
       timeoutInSeconds: TIMEOUT,
       region,
+      enableV5Runtime: true,
     });
     console.log(
       `  ${

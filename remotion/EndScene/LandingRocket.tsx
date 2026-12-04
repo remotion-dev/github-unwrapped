@@ -1,6 +1,10 @@
-import { Video } from "@remotion/media";
 import React, { useMemo } from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import {
+  AbsoluteFill,
+  OffthreadVideo,
+  interpolate,
+  useCurrentFrame,
+} from "remotion";
 import type { Rocket } from "../../src/config";
 import { getFlame, takeOffSpeedFucntion } from "../Opening/TakeOff";
 import { RocketSide } from "../Spaceship";
@@ -62,17 +66,18 @@ export const LandingRocket: React.FC<{
             alignItems: "center",
           }}
         >
-          <Video
-            objectFit="fill"
+          <OffthreadVideo
             style={{
               width: height,
               height: 100,
+              objectFit: "fill",
               transform: `rotate(-90deg)`,
               marginTop: -500 + marginTop,
               marginLeft: 20,
             }}
-            trimBefore={80}
+            startFrom={80}
             muted
+            transparent
             src={getFlame(rocket)}
           />
         </AbsoluteFill>
