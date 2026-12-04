@@ -81,14 +81,8 @@ export const content: Array<AboutItemContent> = [
     node: (
       <div>
         <p>
-          Yes, mostly - the teams from Remotion and For One Red have been busy
-          this year with other projects.
-        </p>
-        <br />
-        <p>
-          For every new campaign we do, we want to excel and improve on the
-          previous one – we decided to take a break and are considering a new
-          campaign for 2025!
+          Yes. Your {YEAR_TO_REVIEW} GitHub activity appears in the space-themed
+          video we introduced in 2023.
         </p>
       </div>
     ),

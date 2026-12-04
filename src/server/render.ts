@@ -13,12 +13,12 @@ import {
   DISK,
   RAM,
   RenderRequest,
-  SITE_NAME,
   TIMEOUT,
   computeCompositionParameters,
 } from "../config.js";
 import { getRandomAwsAccount } from "../helpers/get-random-aws-account.js";
 import { setEnvForKey } from "../helpers/set-env-for-key.js";
+import { SITE_NAME } from "../helpers/year.js";
 import type { Render } from "./db.js";
 import {
   findRender,

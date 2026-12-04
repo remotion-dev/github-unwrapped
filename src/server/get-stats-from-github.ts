@@ -3,11 +3,18 @@ import type { Hour, ProfileStats } from "../config.js";
 import { getMostProductive } from "./commits/commits.js";
 import { getTimesOfDay } from "./commits/get-times-of-day.js";
 import { getALotOfGithubCommits } from "./commits/github-commits.js";
-import { executeGitHubGraphQlQuery } from "./fetch-stats.js";
+import {
+  executeGitHubGraphQlQuery,
+  fetchGitHubGraphQlData,
+} from "./fetch-stats.js";
 import { getMorePullRequests } from "./get-more-pull-requests.js";
 import { getMoreStars } from "./get-more-stars.js";
 import type { BaseQueryResponse } from "./queries/base.query.js";
 import { baseQuery } from "./queries/base.query.js";
+import {
+  issuesQuery,
+  type IssuesQueryResponse,
+} from "./queries/issues.query.js";
 import { getQuery } from "./queries/query.js";
 import { YEAR_TO_REVIEW } from "./year.js";
 
@@ -43,12 +50,16 @@ export const getStatsFromGitHub = async ({
     return baseData;
   }
 
-  const [commits, morePullRequests, stars] = await Promise.all([
+  const [commits, morePullRequests, stars, issues] = await Promise.all([
     username
       ? getALotOfGithubCommits(username, token)
       : getALotOfGithubCommits(baseData.login, token),
     getMorePullRequests({ username, token }),
     getMoreStars({ token, username }),
+    fetchGitHubGraphQlData({
+      token,
+      query: issuesQuery(baseData.login),
+    }) as Promise<IssuesQueryResponse>,
   ]);
 
   const acc: Record<string, { color: string | null; value: number }> = {};
@@ -135,8 +146,8 @@ export const getStatsFromGitHub = async ({
     totalStars: stars.length,
     totalContributions:
       baseData.contributionsCollection.contributionCalendar.totalContributions,
-    closedIssues: baseData.closedIssues.totalCount,
-    openIssues: baseData.openIssues.totalCount,
+    closedIssues: issues.closedIssues.issueCount,
+    openIssues: issues.openIssues.issueCount,
     fetchedAt,
     loggedInWithGitHub,
     username: baseData.login,

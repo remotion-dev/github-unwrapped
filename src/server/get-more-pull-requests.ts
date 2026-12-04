@@ -28,9 +28,11 @@ export const getMorePullRequests = async ({
       .filter((n) => n.createdAt.startsWith(String(YEAR_TO_REVIEW)))
       .map((n) => ({ createdAt: n.createdAt }));
 
-    if (prs.length === 0 || prs.length !== data.pullRequests.nodes.length) {
-      done = true;
-    }
+    done =
+      !data.pullRequests.pageInfo.hasNextPage ||
+      data.pullRequests.nodes.some(
+        (n) => n.createdAt < `${YEAR_TO_REVIEW}-01-01`,
+      );
 
     pullRequestData.push(...prs);
     cursor = data.pullRequests.pageInfo.endCursor;

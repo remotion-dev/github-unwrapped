@@ -11,7 +11,7 @@ const getGithubCommits = async (
   token: string,
 ) => {
   const response = await fetch(
-    `https://api.github.com/search/commits?q=author:${username}%20merge:false&sort=author-date&order=desc&page=${page}&per_page=100`,
+    `https://api.github.com/search/commits?q=author:${username}%20merge:false%20author-date:${YEAR_TO_REVIEW}-01-01..${YEAR_TO_REVIEW}-12-31&sort=author-date&order=desc&page=${page}&per_page=100`,
     {
       method: "get",
       headers: {
@@ -43,14 +43,9 @@ const getGithubCommits = async (
   }
 
   const json = (await response.json()) as typeof commits;
-  const listOfCommits = mapApiResponseToCommits(json);
-  const isDone =
-    listOfCommits.length === 0 ||
-    listOfCommits[listOfCommits.length - 1].date <
-      new Date(`${YEAR_TO_REVIEW}-01-01`).getTime();
   return {
-    commits: listOfCommits,
-    isDone,
+    commits: mapApiResponseToCommits(json),
+    isDone: json.items.length < 100,
   };
 };
 

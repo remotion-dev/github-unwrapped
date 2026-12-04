@@ -30,12 +30,11 @@ export const getMoreStars = async ({
       .filter((n) => n.starredAt.startsWith(String(YEAR_TO_REVIEW)))
       .map((n) => ({ name: n.node.name, owner: n.node.owner.login }));
 
-    if (
-      stars.length === 0 ||
-      stars.length !== data.starredRepositories.edges.length
-    ) {
-      done = true;
-    }
+    done =
+      !data.starredRepositories.pageInfo.hasNextPage ||
+      data.starredRepositories.edges.some(
+        (n) => n.starredAt < `${YEAR_TO_REVIEW}-01-01`,
+      );
 
     pullRequestData.push(...stars);
     cursor = data.starredRepositories.pageInfo.endCursor;

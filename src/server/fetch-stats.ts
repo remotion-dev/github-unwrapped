@@ -11,12 +11,10 @@ import { sendDiscordMessage } from "./discord.js";
 import { getStatsFromGitHubOrCache } from "./get-stats-from-github-or-cache.js";
 import { getRandomGithubToken } from "./github-token.js";
 
-export const executeGitHubGraphQlQuery = async ({
-  username,
+export const fetchGitHubGraphQlData = async ({
   token,
   query,
 }: {
-  username: string | null;
   token: string;
   query: string;
 }) => {
@@ -47,15 +45,28 @@ export const executeGitHubGraphQlQuery = async ({
     throw new Error(JSON.stringify(response.errors[0].message));
   }
 
-  if (username === null) {
-    if (response.data) {
-      return response.data.viewer;
-    }
-
+  if (!response.data) {
     throw new Error("Unexpected response from GitHub");
   }
 
-  return response.data.user;
+  return response.data;
+};
+
+export const executeGitHubGraphQlQuery = async ({
+  username,
+  token,
+  query,
+}: {
+  username: string | null;
+  token: string;
+  query: string;
+}) => {
+  const data = await fetchGitHubGraphQlData({ token, query });
+  if (data === null) {
+    return null;
+  }
+
+  return username === null ? data.viewer : data.user;
 };
 
 export const statsEndPoint = async (request: Request, response: Response) => {

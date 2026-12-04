@@ -4,7 +4,8 @@ import {
 } from "@remotion/lambda/client";
 import type { z } from "zod";
 import type { ProfileStats, ogImageSchema } from "../config.js";
-import { DISK, RAM, SITE_NAME, TIMEOUT, parseTopLanguage } from "../config.js";
+import { DISK, RAM, TIMEOUT, parseTopLanguage } from "../config.js";
+import { SITE_NAME } from "../helpers/year.js";
 import { getIgStory, getOgImage, saveIgStory, saveOgImage } from "./db.js";
 import { getRandomRegion } from "./render.js";
 

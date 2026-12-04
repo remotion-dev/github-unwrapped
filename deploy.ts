@@ -7,9 +7,10 @@ import {
 } from "@remotion/lambda";
 import dotenv from "dotenv";
 import path from "path";
-import { DISK, RAM, SITE_NAME, TIMEOUT } from "./src/config";
+import { DISK, RAM, TIMEOUT } from "./src/config";
 import { getAccountCount } from "./src/helpers/get-account-count";
 import { setEnvForKey } from "./src/helpers/set-env-for-key";
+import { SITE_NAME } from "./src/helpers/year";
 
 dotenv.config();
 

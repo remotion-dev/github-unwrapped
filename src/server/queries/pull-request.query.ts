@@ -8,6 +8,7 @@ export const pullRequestQuery = (cursor: string | null) => `
     pageInfo {
         startCursor
         endCursor
+        hasNextPage
     }
   }
 `;
@@ -15,7 +16,8 @@ export const pullRequestQuery = (cursor: string | null) => `
 export type PullRequestQueryResponse = {
   pullRequests: {
     pageInfo: {
-      endCursor: string;
+      endCursor: string | null;
+      hasNextPage: boolean;
     };
     nodes: Array<{
       createdAt: string;

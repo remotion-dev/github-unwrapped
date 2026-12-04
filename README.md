@@ -12,7 +12,7 @@ Feel free to fork and use this repository as a template! Note the legal disclaim
 
 ## Versions
 
-- 2024: `main` branch
+- 2026: `main` branch
 - 2023: `2023` branch
 - 2022: [`github-unwrapped-2022` Repo](https://github.com/remotion-dev/github-unwrapped-2022)
 - 2021: [`github-unwrapped-2021` Repo](https://github.com/remotion-dev/github-unwrapped-2021)
