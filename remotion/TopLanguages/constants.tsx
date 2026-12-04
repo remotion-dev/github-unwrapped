@@ -1,4 +1,4 @@
-import { scalePath, translatePath } from "@remotion/paths";
+import { getLength, scalePath, translatePath } from "@remotion/paths";
 import { getContrast } from "polished/";
 import { staticFile } from "remotion";
 import type { z } from "zod";
@@ -35,6 +35,7 @@ export const newPath = translatePath(
   -300,
   0,
 );
+export const complexCurvePathLength = getLength(newPath);
 
 const LanguageOptions = LanguagesEnum.options;
 type LanguageEnumType = (typeof LanguageOptions)[number];
@@ -49,7 +50,7 @@ export type PlanetInfo = {
 };
 
 export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
-  [LanguagesEnum.enum.Java]: {
+  [LanguagesEnum.Enum.Java]: {
     source: staticFile("languages/java.png"),
     gradient: "orange",
     textColor: "rgb(201, 246, 253)",
@@ -57,7 +58,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.3,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum.Python]: {
+  [LanguagesEnum.Enum.Python]: {
     source: staticFile("languages/python.png"),
     gradient: "blue",
     textColor: "rgb(200,228,252)",
@@ -65,7 +66,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.3,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum.JavaScript]: {
+  [LanguagesEnum.Enum.JavaScript]: {
     source: staticFile("languages/javascript.png"),
     gradient: "yellow",
     textColor: "rgb(253,241,190)",
@@ -73,7 +74,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.25,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum.TypeScript]: {
+  [LanguagesEnum.Enum.TypeScript]: {
     source: staticFile("languages/typescript.png"),
     gradient: "blue",
     textColor: "#71BBD8",
@@ -81,7 +82,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.3,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum.Go]: {
+  [LanguagesEnum.Enum.Go]: {
     source: staticFile("languages/go.png"),
     gradient: "blue",
     textColor: "#71BBD8",
@@ -89,7 +90,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.5,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum.Rust]: {
+  [LanguagesEnum.Enum.Rust]: {
     source: staticFile("languages/rust.png"),
     gradient: "brown",
     textColor: "#5F523E",
@@ -97,7 +98,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.7,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum.C]: {
+  [LanguagesEnum.Enum.C]: {
     source: staticFile("languages/c.png"),
     gradient: "blue",
     textColor: "#4B8CC6",
@@ -105,7 +106,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.2,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum["C++"]]: {
+  [LanguagesEnum.Enum["C++"]]: {
     source: staticFile("languages/cplusplus.png"),
     gradient: "blue",
     textColor: "#4B8CC6",
@@ -113,7 +114,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.2,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum.Ruby]: {
+  [LanguagesEnum.Enum.Ruby]: {
     source: staticFile("languages/ruby.png"),
     gradient: "red",
     textColor: "#DDA89F",
@@ -121,7 +122,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.3,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum.Nix]: {
+  [LanguagesEnum.Enum.Nix]: {
     source: staticFile("languages/nix.png"),
     gradient: "blue",
     textColor: "#88BCEA",
@@ -129,7 +130,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.3,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum.PHP]: {
+  [LanguagesEnum.Enum.PHP]: {
     source: staticFile("languages/php.png"),
     gradient: "pink",
     textColor: "#878BC1",
@@ -137,7 +138,7 @@ export const mapLanguageToPlanet: Record<LanguageEnumType, PlanetInfo> = {
     opacity: 0.45,
     customPlanetColor: null,
   },
-  [LanguagesEnum.enum["C#"]]: {
+  [LanguagesEnum.Enum["C#"]]: {
     source: staticFile("languages/csharp.png"),
     gradient: "purple",
     textColor: "#A869B8",

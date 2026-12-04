@@ -1,5 +1,4 @@
 import type { AwsRegion } from "@remotion/lambda";
-import { getRegions } from "@remotion/lambda";
 import {
   getRenderProgress,
   renderMediaOnLambda,
@@ -17,6 +16,7 @@ import {
   computeCompositionParameters,
 } from "../config.js";
 import { getRandomAwsAccount } from "../helpers/get-random-aws-account.js";
+import { renderRegions } from "../helpers/render-regions.js";
 import { setEnvForKey } from "../helpers/set-env-for-key.js";
 import { SITE_NAME } from "../helpers/year.js";
 import type { Render } from "./db.js";
@@ -35,7 +35,7 @@ import {
 } from "./render-pool.js";
 
 export const getRandomRegion = (): AwsRegion => {
-  return getRegions()[Math.floor(Math.random() * getRegions().length)];
+  return renderRegions[Math.floor(Math.random() * renderRegions.length)];
 };
 
 export const renderOrGetProgress = async (
