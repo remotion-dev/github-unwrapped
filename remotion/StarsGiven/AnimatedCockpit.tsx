@@ -8,7 +8,10 @@ import {
   useVideoConfig,
 } from "remotion";
 import { TABLET_SCENE_HIDE_ANIMATION } from "../Productivity/Tablet";
-import { PullRequests } from "../PullRequests/PullRequests";
+import {
+  PULL_REQUESTS_DURATION,
+  PullRequests,
+} from "../PullRequests/PullRequests";
 import { Cockpit } from "./Cockpit";
 import type { RepoText } from "./HeadsUpDisplay";
 import { getTransitionToPullRequest } from "./transition-to-pull-request";
@@ -34,7 +37,7 @@ export const AnimatedCockpit: React.FC<{
   durationOfStars,
   timeUntilTabletHides,
 }) => {
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const frame = useCurrentFrame();
 
   const entryProgress = spring({
@@ -67,12 +70,21 @@ export const AnimatedCockpit: React.FC<{
   }, [rotationShake, scaleDivided, xShake, yShake]);
 
   const durationOfStarsWithShake = durationOfStars + 30;
+  const pullRequestsDuration = Math.min(
+    PULL_REQUESTS_DURATION,
+    durationInFrames - timeUntilTabletHides,
+  );
 
   return (
     <AbsoluteFill style={shake}>
-      <Sequence from={timeUntilTabletHides}>
-        <PullRequests totalPullRequests={totalPullRequests} />
-      </Sequence>
+      {pullRequestsDuration > 0 ? (
+        <Sequence
+          from={timeUntilTabletHides}
+          durationInFrames={pullRequestsDuration}
+        >
+          <PullRequests totalPullRequests={totalPullRequests} />
+        </Sequence>
+      ) : null}
       <Sequence
         durationInFrames={471}
         style={{ scale: String(transitionToPullRequest) }}
