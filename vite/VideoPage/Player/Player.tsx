@@ -3,10 +3,11 @@ import { Player } from "@remotion/player";
 import { useCallback, useEffect, useMemo } from "react";
 import type { z } from "zod";
 import { Main, calculateDuration } from "../../../remotion/Main";
-import { MAXIMUM_NUMBER_OF_AUDIO_TAGS } from "../../../remotion/audio-tags";
 import type { compositionSchema } from "../../../src/config";
 import { VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "../../../types/constants";
-import { PlayState } from "./PlayState";
+import { Spinner } from "../../Spinner/Spinner";
+import { PlayButton } from "./PlayButton";
+import playbackStyles from "./playbutton.module.css";
 import styles from "./styles.module.css";
 
 const outer: React.CSSProperties = {
@@ -21,6 +22,12 @@ const player: React.CSSProperties = {
   aspectRatio: 1,
   overflow: "hidden",
 };
+
+const renderBufferingIndicator = () => (
+  <div className={styles.buffering} role="status" aria-label="Buffering video">
+    <Spinner size={40} />
+  </div>
+);
 
 export const PlayerContainer: React.FC<{
   inputProps: z.infer<typeof compositionSchema>;
@@ -52,7 +59,7 @@ export const PlayerContainer: React.FC<{
   });
 
   const onClickPlayButton = useCallback(
-    (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    (e: React.MouseEvent<HTMLButtonElement>) => {
       const { current } = playerRef;
 
       if (!current) {
@@ -105,7 +112,10 @@ export const PlayerContainer: React.FC<{
     <div style={outer}>
       <Player
         ref={playerRef}
-        numberOfSharedAudioTags={MAXIMUM_NUMBER_OF_AUDIO_TAGS}
+        defaultPremountInSeconds={2}
+        showPosterWhenBuffering
+        renderPoster={renderBufferingIndicator}
+        numberOfSharedAudioTags={0}
         component={Main}
         inputProps={inputProps}
         durationInFrames={durationInFrames}
@@ -117,20 +127,16 @@ export const PlayerContainer: React.FC<{
         loop
         spaceKeyToPlayOrPause
       />
-      <PlayState
-        isPlaying={isPlaying}
-        props={{
-          rocket: inputProps.rocket,
-          planetType: inputProps.planet,
-          durationInFrames,
-          language1: inputProps.topLanguages?.language1 ?? null,
-          language2: inputProps.topLanguages?.language2 ?? null,
-          language3: inputProps.topLanguages?.language3 ?? null,
-          login: inputProps.login,
-        }}
-        onClickPauseButton={onClickPauseButton}
-        onClickPlayButton={onClickPlayButton}
-      />
+      {isPlaying ? (
+        <button
+          type="button"
+          aria-label="Pause video"
+          className={playbackStyles.overlay}
+          onClick={onClickPauseButton}
+        />
+      ) : (
+        <PlayButton onPlay={onClickPlayButton} />
+      )}
     </div>
   );
 };

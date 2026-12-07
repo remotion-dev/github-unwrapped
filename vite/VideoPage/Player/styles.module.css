@@ -1,3 +1,10 @@
+.buffering {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
 .playerradius {
   border-top-left-radius: 10px;
   border-bottom-left-radius: 10px;

@@ -1,57 +1,15 @@
-import { Video } from "@remotion/media";
 import { noise2D } from "@remotion/noise";
 import React from "react";
-import {
-  AbsoluteFill,
-  interpolate,
-  staticFile,
-  useCurrentFrame,
-} from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import type { Rocket } from "../../src/config";
+import { RocketFlame } from "../RocketFlame";
 import { remapSpeed } from "../TopLanguages/remap-speed";
 import Spaceship from "./RocketFront";
-import { isWebkit } from "./devices";
 
 export const takeOffSpeedFucntion = (f: number) =>
   10 ** interpolate(f, [0, 120], [-1, 4]);
 const speedFunctionShake = (f: number) =>
   10 ** interpolate(f, [0, 80, 150], [-1, 3, 1]);
-
-export const getFlame = (rocket: Rocket) => {
-  if (isWebkit()) {
-    if (rocket === "yellow") {
-      return staticFile("exhaust-orange-hevc-safari.mp4");
-    }
-
-    if (rocket === "orange") {
-      return staticFile("exhaust-orange-hevc-safari.mp4");
-    }
-
-    if (rocket === "blue") {
-      return staticFile("exhaust-blue-hevc-safari.mp4");
-    }
-
-    throw new Error("Unknown rocket");
-  }
-
-  if (rocket === "yellow") {
-    return staticFile("exhaust-orange-vp9-chrome.webm");
-  }
-
-  if (rocket === "orange") {
-    return staticFile("exhaust-orange-vp9-chrome.webm");
-  }
-
-  if (rocket === "blue") {
-    return staticFile("exhaust-blue-vp9-chrome.webm");
-  }
-
-  throw new Error("Unknown rocket");
-};
-
-export const getTakeOffAssetToPrefetch = (rocket: Rocket) => {
-  return [getFlame(rocket)];
-};
 
 export const TakeOff: React.FC<{
   readonly rocket: Rocket;
@@ -73,12 +31,12 @@ export const TakeOff: React.FC<{
           transform: "rotate(-90deg) translateX(-200px) translateY(495px)",
         }}
       >
-        <Video
+        <RocketFlame
           style={{
             width: 472,
           }}
           muted
-          src={getFlame(rocket)}
+          rocket={rocket}
         />
       </AbsoluteFill>
       <AbsoluteFill

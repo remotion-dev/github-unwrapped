@@ -29,8 +29,6 @@ export const CONTRIBUTIONS_SCENE_DURATION = 7.5 * FPS;
 export const CONTRIBUTIONS_SCENE_EXIT_TRANSITION = 30;
 export const CONTRIBUTIONS_SCENE_ENTRANCE_TRANSITION = 3;
 
-export const contributionSceneAssets = (): string[] => [];
-
 const COUNT = 364;
 
 const ROWS = 7;
@@ -300,6 +298,7 @@ export const ContributionsScene: React.FC<{
               }}
             >
               <Img
+                pauseWhenLoading
                 src={FrontRocketSource.getFrontRocketSource(rocket)}
                 style={{
                   width: 732 / 8,

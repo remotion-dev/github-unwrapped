@@ -118,10 +118,6 @@ const ProductivityGraph = (props: {
 
 const DECELERATE_SOUND = staticFile("decelerate.mp3");
 
-export const getProductivityAssetToPrefetch = () => {
-  return [DECELERATE_SOUND];
-};
-
 export const Productivity: React.FC<Props> = ({ graphData, weekday, hour }) => {
   const isMobilePreview = useIsMobilePreview();
   return (

@@ -8,18 +8,13 @@ import {
 } from "remotion";
 
 import { z } from "zod";
-import type { Planet } from "../../src/config";
 import { PlanetEnum, rocketSchema } from "../../src/config";
 import { PlanetEntrance } from "../Contributions/PlanetEntrance";
 import { FPS } from "../Issues/make-ufo-positions";
-import { prefetchPlanetImage } from "../planets";
 import { CallToAction } from "./CallToAction";
 import { HidePlanets } from "./HidePlanet";
 import { LandingRocket } from "./LandingRocket";
-import {
-  PlanetBackground,
-  prefetchPlanetLandingBackground,
-} from "./PlanetBackground";
+import { PlanetBackground } from "./PlanetBackground";
 
 export const GOLD_PLANET_BG = staticFile("gold-gradient-bg.png");
 
@@ -37,13 +32,6 @@ export const endSceneSchema = z.object({
 });
 
 export const END_SCENE_DURATION = 7.5 * FPS;
-
-export const prefetchLandingAssets = (planet: Planet): string[] => {
-  return [
-    ...prefetchPlanetLandingBackground(planet),
-    prefetchPlanetImage(planet),
-  ];
-};
 
 export const EndScene: React.FC<z.infer<typeof endSceneSchema>> = ({
   rocket,

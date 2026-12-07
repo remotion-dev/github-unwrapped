@@ -1,39 +1,19 @@
 import React, { useCallback, useRef } from "react";
-import { AbsoluteFill, spring } from "remotion";
+import { spring } from "remotion";
 import { isWebkit } from "../../../remotion/Opening/devices";
 import { PlayButtonSVG } from "./PlayButtonSVG";
-import { PrefetchProgress } from "./PrefetchProgress";
 import styles from "./playbutton.module.css";
 
 const HIDE_ANIMATION = 500;
 
 export const PlayButton: React.FC<{
-  readonly onPlay: (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => void;
-  readonly progress: number;
-}> = ({ onPlay, progress }) => {
-  const ref = useRef<HTMLDivElement>(null);
+  readonly onPlay: (e: React.MouseEvent<HTMLButtonElement>) => void;
+}> = ({ onPlay }) => {
+  const ref = useRef<HTMLSpanElement>(null);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (e.key === "Enter") {
-        const { current } = ref;
-        if (!current) {
-          return;
-        }
-
-        current.click();
-      }
-    },
-    [],
-  );
-
-  const onClickPlayButton: React.MouseEventHandler<HTMLDivElement> =
+  const onClickPlayButton: React.MouseEventHandler<HTMLButtonElement> =
     useCallback(
       (e) => {
-        if (progress < 1) {
-          return;
-        }
-
         const start = Date.now();
         document.body.classList.add("videoplaying");
 
@@ -69,30 +49,21 @@ export const PlayButton: React.FC<{
 
         requestAnimationFrame(loop);
       },
-      [onPlay, progress],
+      [onPlay],
     );
 
-  const fakeProgress = 0.5;
   return (
-    <AbsoluteFill
-      style={{
-        justifyContent: "center",
-        alignItems: "center",
-      }}
+    <button
+      type="button"
+      aria-label="Play video"
+      className={styles.overlay}
       onClick={onClickPlayButton}
-      aria-disabled={fakeProgress < 1}
     >
-      {progress < 1 ? <PrefetchProgress progress={progress} /> : null}
-      <div className={styles.playbutton}>
-        <div
-          ref={ref}
-          tabIndex={0}
-          style={{ borderRadius: 119 }}
-          onKeyDown={handleKeyDown}
-        >
-          <PlayButtonSVG disabled={progress < 1} />
-        </div>
-      </div>
-    </AbsoluteFill>
+      <span className={styles.playbutton}>
+        <span ref={ref} style={{ display: "block", borderRadius: 119 }}>
+          <PlayButtonSVG />
+        </span>
+      </span>
+    </button>
   );
 };

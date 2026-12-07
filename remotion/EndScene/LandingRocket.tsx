@@ -1,8 +1,8 @@
-import { Video } from "@remotion/media";
 import React, { useMemo } from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import type { Rocket } from "../../src/config";
-import { getFlame, takeOffSpeedFucntion } from "../Opening/TakeOff";
+import { takeOffSpeedFucntion } from "../Opening/TakeOff";
+import { RocketFlame } from "../RocketFlame";
 import { RocketSide } from "../Spaceship";
 import { remapSpeed } from "../TopLanguages/remap-speed";
 
@@ -62,7 +62,7 @@ export const LandingRocket: React.FC<{
             alignItems: "center",
           }}
         >
-          <Video
+          <RocketFlame
             objectFit="fill"
             style={{
               width: height,
@@ -73,7 +73,7 @@ export const LandingRocket: React.FC<{
             }}
             trimBefore={80}
             muted
-            src={getFlame(rocket)}
+            rocket={rocket}
           />
         </AbsoluteFill>
         <div

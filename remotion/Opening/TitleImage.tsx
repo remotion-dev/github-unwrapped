@@ -54,6 +54,7 @@ export const TitleImage: React.FC<z.infer<typeof openingTitleSchema>> = ({
       }}
     >
       <Img
+        pauseWhenLoading
         crossOrigin="anonymous"
         src={getAvatarImage(login)}
         style={{

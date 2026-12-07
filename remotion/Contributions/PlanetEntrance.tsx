@@ -19,6 +19,7 @@ export const PlanetEntrance: React.FC<{
 
   return (
     <Img
+      pauseWhenLoading
       src={getPlanetFile(planet)}
       style={{
         width: planetSize,

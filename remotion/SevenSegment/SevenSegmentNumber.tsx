@@ -9,20 +9,6 @@ export const sevenSegmentSchema = z.object({
   max: z.number().min(0).nullable(),
 });
 
-export const getSevenSegmentAssetsToPrefetch = () => [
-  "sevensegment/background.png",
-  "sevensegment/0.png",
-  "sevensegment/1.png",
-  "sevensegment/2.png",
-  "sevensegment/3.png",
-  "sevensegment/4.png",
-  "sevensegment/5.png",
-  "sevensegment/6.png",
-  "sevensegment/7.png",
-  "sevensegment/8.png",
-  "sevensegment/9.png",
-];
-
 export const SevenSegment: React.FC<z.infer<typeof sevenSegmentSchema>> = ({
   num,
   fontSize,
@@ -67,6 +53,7 @@ export const SevenSegment: React.FC<z.infer<typeof sevenSegmentSchema>> = ({
             }}
           >
             <Img
+              pauseWhenLoading
               style={{
                 height: fontSize,
                 position: "absolute",
@@ -77,6 +64,7 @@ export const SevenSegment: React.FC<z.infer<typeof sevenSegmentSchema>> = ({
             />
             {allBeforeAreZeroes ? null : (
               <Img
+                pauseWhenLoading
                 style={{
                   height: fontSize,
                   opacity,

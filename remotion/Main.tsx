@@ -111,13 +111,6 @@ const getSoundtrack = (durationInFrames: number, rocket: Rocket) => {
   return staticFile(url);
 };
 
-export const getMainAssetsToPrefetch = (
-  durationInFrames: number,
-  rocket: Rocket,
-) => {
-  return [getSoundtrack(durationInFrames, rocket)];
-};
-
 export const Main: React.FC<Schema> = ({
   corner,
   topLanguages,

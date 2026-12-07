@@ -22,7 +22,7 @@ export const ShinyStarOutline: React.FC = () => {
           pointerEvents: "none",
         }}
       >
-        <Img src={SHINY_STAR_OUTLINE_ASSET} />
+        <Img pauseWhenLoading src={SHINY_STAR_OUTLINE_ASSET} />
       </AbsoluteFill>
     </AbsoluteFill>
   );

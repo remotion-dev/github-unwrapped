@@ -70,21 +70,6 @@ export const planetToCTABg = (planet: Planet) => {
   }
 };
 
-export const prefetchPlanetImage = (planet: Planet) => {
-  switch (planet) {
-    case PlanetEnum.enum.Leafy:
-      return LEAFY_PLANET;
-    case PlanetEnum.enum.Fire:
-      return FIRE_PLANET;
-    case PlanetEnum.enum.Silver:
-      return SILVER_PLANET;
-    case PlanetEnum.enum.Ice:
-      return ICE_PLANET;
-    default:
-      return GOLD_PLANET;
-  }
-};
-
 export const getPlanetFile = (planet: Planet) => {
   switch (planet) {
     case PlanetEnum.enum.Fire:

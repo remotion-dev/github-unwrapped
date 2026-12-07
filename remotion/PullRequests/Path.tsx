@@ -14,10 +14,6 @@ export const PATH_ANIMATION_DURATION = 200;
 
 const BLURRED_DOT = staticFile("blurred-dot.png");
 
-export const getPullRequestsAssets = () => {
-  return [BLURRED_DOT];
-};
-
 export const Path: React.FC<{
   d: string;
   stroke: string;
@@ -74,6 +70,7 @@ export const Path: React.FC<{
       </svg>
       {hideDot || !pointAtLength ? null : (
         <Img
+          pauseWhenLoading
           style={{
             height: 100,
             width: 100,

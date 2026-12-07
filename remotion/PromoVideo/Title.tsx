@@ -1,4 +1,3 @@
-import { Video } from "@remotion/media";
 import React from "react";
 import {
   AbsoluteFill,
@@ -8,7 +7,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { getFlame } from "../Opening/TakeOff";
+import { RocketFlame } from "../RocketFlame";
 import { TitleCardOctocat } from "../TopLanguages/TitleCardOctocat";
 import { RocketFront } from "../TopLanguages/svgs/FrontRocketSource";
 import type { PromoVideoLayout } from "./promo-video-layout";
@@ -115,14 +114,14 @@ export const PromoVideoTitle: React.FC<{
             transform: `rotate(${rotate}rad) `,
           }}
         >
-          <Video
+          <RocketFlame
             style={{
               position: "absolute",
               marginLeft: -187,
               marginTop: 210,
               transform: `scale(0.38) rotate(-90deg)`,
             }}
-            src={getFlame("blue")}
+            rocket="blue"
           />
           <div style={{ position: "absolute" }}>
             <RocketFront rocket="blue" />

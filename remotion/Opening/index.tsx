@@ -10,12 +10,11 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { z } from "zod";
-import type { Rocket } from "../../src/config";
 import { Gradient } from "../Gradients/NativeGradient";
 import { Noise } from "../Noise";
-import { BACKGROUND_MOUNTAINS_IMAGE, BackgroundMountains } from "./Background";
-import { FOREGROUND_IMAGE, Foreground } from "./Foreground";
-import { TakeOff, getTakeOffAssetToPrefetch } from "./TakeOff";
+import { BackgroundMountains } from "./Background";
+import { Foreground } from "./Foreground";
+import { TakeOff } from "./TakeOff";
 import { OpeningTitle } from "./Title";
 import { accentColorToGradient, type openingTitleSchema } from "./TitleImage";
 import { useIsMobilePreview } from "./devices";
@@ -24,15 +23,6 @@ export const OPENING_SCENE_LENGTH = 130;
 export const OPENING_SCENE_OUT_OVERLAP = 10;
 
 const LAUNCH_SOUND = staticFile("rocket-launch.mp3");
-
-export const getOpeningAssetsToPrefetch = (rocket: Rocket) => {
-  return [
-    LAUNCH_SOUND,
-    ...getTakeOffAssetToPrefetch(rocket),
-    FOREGROUND_IMAGE,
-    BACKGROUND_MOUNTAINS_IMAGE,
-  ];
-};
 
 const OpeningSceneFull: React.FC<z.infer<typeof openingTitleSchema>> = ({
   login,

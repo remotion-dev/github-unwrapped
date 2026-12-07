@@ -11,6 +11,6 @@ export const BackgroundMountains = () => (
       alignItems: "flex-end",
     }}
   >
-    <Img src={BACKGROUND_MOUNTAINS_IMAGE} />
+    <Img pauseWhenLoading src={BACKGROUND_MOUNTAINS_IMAGE} />
   </AbsoluteFill>
 );

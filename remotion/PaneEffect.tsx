@@ -33,6 +33,7 @@ export const PaneEffect: React.FC<{
           }}
         >
           <Img
+            pauseWhenLoading
             style={{
               height: "130%",
               marginTop: "-5%",
@@ -57,6 +58,7 @@ export const PaneEffect: React.FC<{
           }}
         >
           <Img
+            pauseWhenLoading
             style={{
               height: "100%",
               marginTop: "-5%",

@@ -22,7 +22,7 @@ import {
   WIGGLE_EXIT_SPRING_CONFIG,
 } from "../TopLanguages/PlaneScaleWiggle";
 import { getTotalShootDuration, TIME_BEFORE_SHOOTING } from "./constants";
-import { getAudioHits, getIssueSounds } from "./get-audio-hits";
+import { getAudioHits } from "./get-audio-hits";
 import {
   addShootDelays,
   getExplosions,
@@ -44,7 +44,6 @@ import {
   RocketComponent,
 } from "./Rocket";
 import { Ufo } from "./Ufo";
-import { UFO_ASSET } from "./UfoSvg";
 import { ZERO_ISSUES_DURATION, ZeroIssues } from "./ZeroIssues";
 
 export const issuesSchema = z.object({
@@ -80,10 +79,6 @@ export const calculateIssueDuration: CalculateMetadataFunction<
       issuesOpened: openIssues,
     }),
   };
-};
-
-export const getIssuesAssetsToPrefetch = () => {
-  return [...getIssueSounds(), UFO_ASSET];
 };
 
 export const Issues: React.FC<z.infer<typeof issuesSchema>> = ({

@@ -21,6 +21,7 @@ export const RocketSide = (props: { readonly rocket: Rocket }) => (
     }}
   >
     <Img
+      pauseWhenLoading
       src={getSideRocketSource(props.rocket)}
       style={{
         width: 732 / 2,

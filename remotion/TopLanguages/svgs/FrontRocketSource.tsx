@@ -27,6 +27,7 @@ export const RocketFront = (props: {
   readonly rocket: Rocket;
 }) => (
   <Img
+    pauseWhenLoading
     src={getFrontRocketSource(props.rocket)}
     width={TL_ROCKET_WIDTH}
     height={TL_ROCKET_HEIGHT}

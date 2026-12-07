@@ -6,3 +6,4 @@
 import { Config } from "@remotion/cli/config";
 
 Config.setVideoImageFormat("jpeg");
+Config.setNumberOfSharedAudioTags(0);
