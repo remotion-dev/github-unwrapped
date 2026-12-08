@@ -79,7 +79,7 @@
 .mobileActionsContainer {
   display: flex;
   flex-direction: column;
-  padding: 24px 20px;
+  padding: 24px 16px;
   gap: 16px;
 
   @media only screen and (min-width: 53em) {

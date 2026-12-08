@@ -4,8 +4,8 @@ import { ShareIcon } from "../../icons/ShareIcon";
 import { Button } from "../Button/Button";
 import { shareRoute, videoRoute } from "../routing";
 import { FurtherActions } from "./Actions/FurtherActions";
-import { DownloadButton } from "./Sidebar/DownloadButton";
 import { StoryDownloadButton } from "./Actions/StoryDownloadButton";
+import { DownloadButton } from "./Sidebar/DownloadButton";
 import styles from "./styles.module.css";
 
 export const MobileActionsContainer: React.FC = () => {
@@ -26,11 +26,11 @@ export const MobileActionsContainer: React.FC = () => {
     <div className={styles.mobileActionsContainer}>
       <FurtherActions />
 
-      <div style={{ display: "flex", gap: 16 }}>
-        <DownloadButton style={{ flex: 3 }} />
+      <div style={{ display: "flex", gap: 8 }}>
+        <DownloadButton />
         <Button
           hoverEffect
-          style={{ flex: 1, gap: 8 }}
+          style={{ flex: "0 0 48px", padding: 0 }}
           onClick={goToFallbackSharePage}
         >
           <ShareIcon width={20} color="white" />
