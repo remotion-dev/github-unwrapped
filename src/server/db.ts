@@ -25,6 +25,7 @@ const mongoUrl = () => {
 };
 
 const clientPromise = new MongoClient(mongoUrl()).connect();
+const campaignDbName = `${backendCredentials().DB_CAMPAIGN_PREFIX}${YEAR_TO_REVIEW}`;
 
 export type Finality =
   | {
@@ -51,9 +52,7 @@ export type Render = {
 
 const getRendersCollection = async () => {
   const client = await clientPromise;
-  return client
-    .db(backendCredentials().DB_NAME)
-    .collection<Render>(`renders-${YEAR_TO_REVIEW}`);
+  return client.db(campaignDbName).collection<Render>("renders");
 };
 
 export type ResetRequest = {
@@ -62,9 +61,7 @@ export type ResetRequest = {
 
 const getResetCollection = async () => {
   const client = await clientPromise;
-  return client
-    .db(backendCredentials().DB_NAME)
-    .collection<ResetRequest>(`reset-${YEAR_TO_REVIEW}`);
+  return client.db(campaignDbName).collection<ResetRequest>("reset");
 };
 
 type ProfileSchema =
@@ -80,9 +77,7 @@ type ProfileSchema =
 
 const getStatsCollection = async () => {
   const client = await clientPromise;
-  return client
-    .db(backendCredentials().DB_NAME)
-    .collection<ProfileSchema>(`stats-${YEAR_TO_REVIEW}`);
+  return client.db(campaignDbName).collection<ProfileSchema>("stats");
 };
 
 const dbEmailCollection = async () => {
@@ -94,16 +89,14 @@ const dbEmailCollection = async () => {
 
 const getOgImageCollection = async () => {
   const client = await clientPromise;
-  return client
-    .db(backendCredentials().DB_NAME)
-    .collection<OgImageCollection>(`ogimage-${YEAR_TO_REVIEW}`);
+  return client.db(campaignDbName).collection<OgImageCollection>("ogimage");
 };
 
 const getIgStoryImageCollection = async () => {
   const client = await clientPromise;
   return client
-    .db(backendCredentials().DB_NAME)
-    .collection<InstagramStoryCollection>(`igstories-${YEAR_TO_REVIEW}`);
+    .db(campaignDbName)
+    .collection<InstagramStoryCollection>("igstories");
 };
 
 export const getNumberOfRenders = async () => {

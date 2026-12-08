@@ -12,7 +12,7 @@ Feel free to fork and use this repository as a template! Note the legal disclaim
 
 ## Versions
 
-- 2025: `main` branch
+- 2026: `main` branch
 - 2023: `2023` branch
 - 2022: [`github-unwrapped-2022` Repo](https://github.com/remotion-dev/github-unwrapped-2022)
 - 2021: [`github-unwrapped-2021` Repo](https://github.com/remotion-dev/github-unwrapped-2021)
@@ -33,7 +33,7 @@ Feel free to fork and use this repository as a template! Note the legal disclaim
 
    Note that some AWS regions are disabled by default. [If you get an error, enable them or limit yourself to only default ones.](https://remotion.dev/docs/lambda/troubleshooting/security-token)
 
-5. Set up MongoDB to cache GitHub API responses and server-render records. Set the connection string by filling out the values in `.env`.
+5. Set up MongoDB with the credentials in `.env`. Each campaign stores its stats, renders, social images and reset counts in its own database (`unwrapped2026` for 2026). Set `DB_CAMPAIGN_PREFIX` to use a different database prefix. `DB_NAME` selects the shared database for email signups.
 6. Create a fine-grained personal access token in your GitHub settings. Select **Public repositories (read-only)** under **Repository access**, leave additional permissions unset, and set `GITHUB_TOKEN_1` to the token.
 7. Provide `DISCORD_CHANNEL` and `DISCORD_TOKEN` values to send monitoring logs to Discord.
 8. Add a `SENTRY_DSN` environment variable to get error reports.

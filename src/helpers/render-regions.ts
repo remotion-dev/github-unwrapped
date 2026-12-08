@@ -1,6 +1,6 @@
 import type { AwsRegion } from "@remotion/lambda";
 
-// The 2025 Lambda function and site are deployed in these regions.
+// Deploy the campaign's Lambda function and site in every region listed here.
 export const renderRegions: readonly AwsRegion[] = [
   "eu-central-1",
   "eu-west-1",
