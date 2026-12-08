@@ -15,7 +15,13 @@ import { CallToAction } from "./EndScene/CallToAction";
 import { NativeGradient } from "./Gradients/NativeGradient";
 import type { GradientType } from "./Gradients/available-gradients";
 import { availableGradients } from "./Gradients/available-gradients";
-import { IgStory, IgStoryContent } from "./IGStory";
+import {
+  IG_STORY_HEIGHT,
+  IG_STORY_WIDTH,
+  IgStory,
+  IgStoryCardBackground,
+  IgStoryContent,
+} from "./IGStory";
 import { Issues, calculateIssueDuration, issuesSchema } from "./Issues";
 import { FPS } from "./Issues/make-ufo-positions";
 import { Main, mainCalculateMetadataScene } from "./Main";
@@ -1083,8 +1089,14 @@ export const RemotionRoot: React.FC = () => {
           }}
         />
         <Still
-          width={1036}
-          height={1973}
+          width={IG_STORY_WIDTH}
+          height={IG_STORY_HEIGHT}
+          component={IgStoryCardBackground}
+          id="ig-story-card-background"
+        />
+        <Still
+          width={IG_STORY_WIDTH}
+          height={IG_STORY_HEIGHT}
           component={IgStory}
           id="ig-story"
           schema={ogImageSchema}

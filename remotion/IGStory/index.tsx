@@ -3,37 +3,39 @@ import { AbsoluteFill, Img, staticFile } from "remotion";
 import type { z } from "zod";
 import type { ogImageSchema } from "../../src/config";
 import { Gradient } from "../Gradients/NativeGradient";
-import { Overlay } from "./Overlay";
+import { StoryCard, StoryStats } from "./Overlay";
 
-export const IgStoryContent: React.FC<z.infer<typeof ogImageSchema>> = ({
-  issues,
-  contributionData: graphData,
-  stars,
-  pullRequests,
-  weekdays,
-  login,
-  topLanguage,
-  longestStreak,
-  totalContributions,
-}) => {
-  return (
-    <AbsoluteFill>
-      <Overlay
-        contributionData={graphData}
-        issues={issues}
-        login={login}
-        weekdays={weekdays}
-        pullRequests={pullRequests}
-        stars={stars}
-        topLanguage={topLanguage}
-        longestStreak={longestStreak}
-        totalContributions={totalContributions}
-      />
-    </AbsoluteFill>
-  );
-};
+export const IG_STORY_WIDTH = 1036;
+export const IG_STORY_HEIGHT = 1973;
 
-export const IgStory: React.FC<z.infer<typeof ogImageSchema>> = (props) => {
+type StoryProps = z.infer<typeof ogImageSchema>;
+
+const PositionedCard: React.FC<React.PropsWithChildren> = ({ children }) => (
+  <AbsoluteFill
+    style={{
+      transform: `matrix3d(
+        1.907027, 0.231449, 0, 0.000273,
+        -0.004041, 1.552152, 0, -0.000021,
+        0, 0, 1, 0,
+        127, 192, 0, 1
+      )`,
+      width: 600,
+      height: 900,
+      marginLeft: -100,
+      transformOrigin: "0 0 0",
+    }}
+  >
+    {children}
+  </AbsoluteFill>
+);
+
+export const IgStoryContent: React.FC<StoryProps> = (props) => (
+  <StoryCard>
+    <StoryStats {...props} />
+  </StoryCard>
+);
+
+const StoryArtwork: React.FC<React.PropsWithChildren> = ({ children }) => {
   return (
     <AbsoluteFill>
       <AbsoluteFill>
@@ -52,21 +54,9 @@ export const IgStory: React.FC<z.infer<typeof ogImageSchema>> = (props) => {
         />
       </AbsoluteFill>
 
-      <AbsoluteFill
-        style={{
-          transform: `matrix3d(1.907027, 0.231449, 0, 0.000273, 
-      -0.004041, 1.552152, 0, -0.000021, 
-      0, 0, 1, 0, 
-      127, 192, 0, 1)`,
-          width: 600,
-          height: 900,
-          marginLeft: -100,
-          marginTop: -0,
-          transformOrigin: "0 0 0",
-        }}
-      >
-        <IgStoryContent {...props} />
-      </AbsoluteFill>
+      <PositionedCard>
+        <StoryCard>{children}</StoryCard>
+      </PositionedCard>
       <AbsoluteFill>
         <div
           style={{
@@ -88,3 +78,26 @@ export const IgStory: React.FC<z.infer<typeof ogImageSchema>> = (props) => {
     </AbsoluteFill>
   );
 };
+
+export const IgStory: React.FC<StoryProps> = (props) => (
+  <StoryArtwork>
+    <StoryStats {...props} />
+  </StoryArtwork>
+);
+
+// Regenerate with: npx remotion still remotion/index.ts ig-story-card-background public/ig-story-card-background.png
+export const IgStoryCardBackground: React.FC = () => <StoryArtwork />;
+
+export const BrowserIgStory: React.FC<StoryProps> = (props) => (
+  <AbsoluteFill>
+    <Img
+      src={staticFile("ig-story-card-background.png")}
+      style={{ width: IG_STORY_WIDTH, height: IG_STORY_HEIGHT }}
+    />
+    <PositionedCard>
+      <StoryCard withBackground={false}>
+        <StoryStats {...props} />
+      </StoryCard>
+    </PositionedCard>
+  </AbsoluteFill>
+);

@@ -2,7 +2,7 @@
 
 **Try it out live:** [GitHubUnwrapped.com](https://www.githubunwrapped.com)
 
-A platform that generates a year-in-review video for each GitHub user. The public Download button renders an MP4 in the visitor’s browser. Social preview and Instagram Story images are rendered with Remotion Lambda.
+A platform that generates a year-in-review video for each GitHub user. Visitors can download their MP4 and Instagram Story JPEG directly from their browser. Remotion Lambda serves the public Open Graph and Instagram Story image URLs.
 
 ## Make your own
 

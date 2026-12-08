@@ -308,3 +308,19 @@ export const ogImageSchema = z.object({
   longestStreak: z.number(),
   totalContributions: z.number(),
 });
+
+export const computeSocialImageProps = (
+  profileStats: ProfileStats,
+): z.infer<typeof ogImageSchema> => ({
+  pullRequests: profileStats.totalPullRequests,
+  contributionData: profileStats.contributionData,
+  issues: profileStats.closedIssues,
+  login: profileStats.username,
+  stars: profileStats.totalStars,
+  topLanguage: profileStats.topLanguages[0]
+    ? parseTopLanguage(profileStats.topLanguages[0])
+    : null,
+  weekdays: profileStats.allWeekdays,
+  longestStreak: profileStats.longestStreak,
+  totalContributions: profileStats.totalContributions,
+});
