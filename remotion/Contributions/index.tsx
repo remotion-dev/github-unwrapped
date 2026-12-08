@@ -44,6 +44,7 @@ const GRID_HEIGHT = ROWS * SIZE;
 // const MAX_CONTRIBUTIONS = 16;
 
 const TOP_OFFSET = 100;
+const SCENE_TIME_SCALE = 1.5;
 
 const mapRowToMove: Record<number, number> = {
   0: SIZE * 3,
@@ -142,7 +143,7 @@ export const ContributionsScene: React.FC<{
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const frame = f / 1.5;
+  const frame = f / SCENE_TIME_SCALE;
 
   const targetColumn = interpolate(
     frame / 0.5,
@@ -201,7 +202,9 @@ export const ContributionsScene: React.FC<{
             />
           </Sequence>
         )}
-        {frame > 80 && <PlanetEntrance planet={planet} frame={frame} />}
+        <Sequence from={80 * SCENE_TIME_SCALE + 1}>
+          <PlanetEntrance planet={planet} frame={frame} />
+        </Sequence>
       </AbsoluteFill>
       <AbsoluteFill
         style={{
@@ -291,25 +294,24 @@ export const ContributionsScene: React.FC<{
               />
             ))}
           </div>
-          {frame > 10 ? (
-            <AbsoluteFill
+          <Sequence
+            from={10 * SCENE_TIME_SCALE + 1}
+            style={{
+              left: targetColumn * SIZE + 120,
+              top: 440 + TOP_OFFSET / 2,
+              position: "absolute",
+            }}
+          >
+            <Img
+              pauseWhenLoading
+              src={FrontRocketSource.getFrontRocketSource(rocket)}
               style={{
-                left: targetColumn * SIZE + 120,
-                top: 440 + TOP_OFFSET / 2,
-                position: "absolute",
+                width: 732 / 8,
+                height: 1574 / 8,
+                transform: "rotate(90deg)",
               }}
-            >
-              <Img
-                pauseWhenLoading
-                src={FrontRocketSource.getFrontRocketSource(rocket)}
-                style={{
-                  width: 732 / 8,
-                  height: 1574 / 8,
-                  transform: "rotate(90deg)",
-                }}
-              />
-            </AbsoluteFill>
-          ) : null}
+            />
+          </Sequence>
         </AbsoluteFill>
       </AbsoluteFill>
     </AbsoluteFill>
