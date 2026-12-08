@@ -32,6 +32,7 @@ export const useVideo = (inputProps: CompositionParameters) => {
 
       const result = await renderMediaOnWeb({
         ...format,
+        allowHtmlInCanvas: true,
         composition: {
           id: "Main",
           component: Main,
