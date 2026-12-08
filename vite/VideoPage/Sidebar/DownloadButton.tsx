@@ -15,11 +15,16 @@ export const DownloadButton: React.FC<{
   const label = (
     <span className={shadow.downloadLabel}>
       <DownloadIcon />
-      {status.type === "rendering"
-        ? `Generating video (${status.percent}%)`
-        : status.type === "error"
-          ? "Retry download"
-          : "Download"}
+      {status.type === "rendering" ? (
+        <span>
+          Rendering<span className={shadow.desktopVideoWord}> video</span> (
+          {status.percent}%)
+        </span>
+      ) : status.type === "error" ? (
+        "Retry download"
+      ) : (
+        "Download"
+      )}
     </span>
   );
 
