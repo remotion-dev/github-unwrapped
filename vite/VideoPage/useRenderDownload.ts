@@ -23,7 +23,11 @@ const saveFile = (url: string, filename: string) => {
   }
 };
 
-export const useRenderDownload = (render: RenderBlob, filename: string) => {
+export const useRenderDownload = (
+  render: RenderBlob,
+  filename: string,
+  onRenderStart: () => void,
+) => {
   const [status, setStatus] = useState<DownloadStatus>({ type: "idle" });
   const activeRender = useRef<AbortController | null>(null);
   const downloadUrl = useRef<string | null>(null);
@@ -52,6 +56,7 @@ export const useRenderDownload = (render: RenderBlob, filename: string) => {
     setStatus({ type: "rendering", percent: 0 });
 
     try {
+      onRenderStart();
       const blob = await render(controller.signal, (progress) => {
         if (controller.signal.aborted) return;
         const percent = Math.floor(progress * 100);
@@ -76,7 +81,7 @@ export const useRenderDownload = (render: RenderBlob, filename: string) => {
     } finally {
       if (activeRender.current === controller) activeRender.current = null;
     }
-  }, [render, filename]);
+  }, [render, filename, onRenderStart]);
 
   return { status, startDownload };
 };

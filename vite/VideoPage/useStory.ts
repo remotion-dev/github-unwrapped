@@ -3,7 +3,7 @@ import { ensureMonaSans } from "../../remotion/font";
 import { computeSocialImageProps, type ProfileStats } from "../../src/config";
 import { useRenderDownload } from "./useRenderDownload";
 
-export const useStory = (user: ProfileStats) => {
+export const useStory = (user: ProfileStats, onRenderStart: () => void) => {
   const render = useCallback(
     async (signal: AbortSignal) => {
       const [
@@ -41,5 +41,5 @@ export const useStory = (user: ProfileStats) => {
     [user],
   );
 
-  return useRenderDownload(render, `${user.username}.jpeg`);
+  return useRenderDownload(render, `${user.username}.jpeg`, onRenderStart);
 };
