@@ -14,7 +14,7 @@ export const StoryDownloadButton = () => {
         style={{ width: "100%", justifyContent: "flex-start", padding: 0 }}
         label={
           status.type === "rendering"
-            ? "Generating Story image…"
+            ? "Rendering Story image…"
             : status.type === "error"
               ? "Retry Story download"
               : "Download story (image)"
