@@ -131,8 +131,8 @@ export const getStatsFromGitHub = async ({
   for (const day of allDays) {
     if (day.contributionCount > 0) {
       currentStreak++;
-    } else {
       longestStreak = Math.max(longestStreak, currentStreak);
+    } else {
       currentStreak = 0;
     }
   }

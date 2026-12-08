@@ -13,7 +13,8 @@ export const mapApiResponseToCommits = (
       }
 
       const { date } = commit.commit.author;
-      if (!date.startsWith(String(YEAR_TO_REVIEW))) {
+      const timestamp = new Date(date);
+      if (timestamp.getUTCFullYear() !== YEAR_TO_REVIEW) {
         return null;
       }
 
@@ -24,7 +25,7 @@ export const mapApiResponseToCommits = (
 
       return {
         author: commit.author.login,
-        date: new Date(commit.commit.author.date).getTime(),
+        date: timestamp.getTime(),
         hour: Number(hour[1]),
         message: commit.commit.message,
         repo: commit.repository.owner.login + "/" + commit.repository.name,

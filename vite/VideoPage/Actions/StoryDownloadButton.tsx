@@ -1,4 +1,5 @@
 import { InstagramIcon } from "../../../icons/InstagramIcon";
+import { YEAR_TO_REVIEW } from "../../../src/helpers/year";
 import { useUserVideo } from "../../context";
 import { SharingAction } from "./SharingAction";
 
@@ -24,7 +25,9 @@ export const StoryDownloadButton = () => {
       {status.type === "error" && (
         <div role="alert">
           Couldn’t render the Story in this browser.{" "}
-          <a href={`/ig/${encodeURIComponent(compositionParams.login)}.jpg`}>
+          <a
+            href={`/ig/${encodeURIComponent(compositionParams.login)}.jpg?year=${YEAR_TO_REVIEW}`}
+          >
             Download the server-rendered image
           </a>
         </div>

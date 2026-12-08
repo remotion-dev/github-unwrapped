@@ -29,10 +29,12 @@ export const CONTRIBUTIONS_SCENE_DURATION = 7.5 * FPS;
 export const CONTRIBUTIONS_SCENE_EXIT_TRANSITION = 30;
 export const CONTRIBUTIONS_SCENE_ENTRANCE_TRANSITION = 3;
 
-const COUNT = 364;
+const DAYS_IN_YEAR =
+  (Date.UTC(YEAR_TO_REVIEW + 1, 0, 1) - Date.UTC(YEAR_TO_REVIEW, 0, 1)) /
+  (24 * 60 * 60 * 1000);
 
 const ROWS = 7;
-const COLUMNS = 364 / ROWS;
+const COLUMNS = Math.ceil(DAYS_IN_YEAR / ROWS);
 
 const SIZE = 18;
 
@@ -279,11 +281,11 @@ export const ContributionsScene: React.FC<{
               marginTop: TOP_OFFSET,
             }}
           >
-            {new Array(COUNT).fill(0).map((_, i) => (
+            {Array.from({ length: DAYS_IN_YEAR }, (_, i) => (
               <Dot
                 key={i}
                 i={i}
-                data={contributionData[i]}
+                data={contributionData[i] ?? 0}
                 targetColumn={targetColumn}
                 maxContributions={maxContributions}
               />

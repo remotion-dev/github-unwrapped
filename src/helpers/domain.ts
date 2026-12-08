@@ -36,6 +36,7 @@ const parseBackendCredentials = () => {
       CLIENT_SECRET: z.string(),
       NODE_ENV: z.enum(["development", "production"]),
       DB_NAME: z.string(),
+      DB_CAMPAIGN_PREFIX: z.string().min(1).default("unwrapped"),
       DB_USER: z.string(),
       DB_PASSWORD: z.string(),
       DB_HOST: z.string(),
