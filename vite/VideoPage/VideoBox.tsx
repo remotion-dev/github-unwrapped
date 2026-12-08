@@ -1,11 +1,11 @@
-import type { PlayerRef } from "@remotion/player";
 import type { SetStateAction } from "react";
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import ReactDOM from "react-dom";
 import type { z } from "zod";
 import type { Rocket, compositionSchema } from "../../src/config";
 import { Box, BoxInner } from "../Box/Box";
 import { BoxHighlight, PinkHighlightBox } from "../HomeBox/BoxHighlight";
+import { useUserVideo } from "../context";
 import { MobileActionsContainer } from "./MobileActionsContainer";
 import { PlayerContainer } from "./Player/Player";
 import { RocketPickerModal } from "./RocketSelection/RocketPickerModal";
@@ -21,7 +21,7 @@ export const VideoBox: React.FC<{
   readonly setIsModalOpen: React.Dispatch<SetStateAction<boolean>>;
 }> = ({ inputProps, rocket, setRocket, isModalOpen, setIsModalOpen }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const playerRef = useRef<PlayerRef>(null);
+  const { playerRef } = useUserVideo();
 
   const modalElement = document.getElementById("rocketModal");
   if (!modalElement) {

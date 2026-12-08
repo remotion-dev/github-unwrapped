@@ -7,7 +7,10 @@ import { useRenderDownload } from "./useRenderDownload";
 
 export const downloadFilename = `github-unwrapped-${YEAR_TO_REVIEW}.mp4`;
 
-export const useVideo = (inputProps: CompositionParameters) => {
+export const useVideo = (
+  inputProps: CompositionParameters,
+  onRenderStart: () => void,
+) => {
   const render = useCallback(
     async (signal: AbortSignal, onProgress: (progress: number) => void) => {
       const { canRenderMediaOnWeb, renderMediaOnWeb } =
@@ -52,5 +55,5 @@ export const useVideo = (inputProps: CompositionParameters) => {
     },
     [inputProps],
   );
-  return useRenderDownload(render, downloadFilename);
+  return useRenderDownload(render, downloadFilename, onRenderStart);
 };

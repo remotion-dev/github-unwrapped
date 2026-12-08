@@ -1,3 +1,4 @@
+import type { PlayerRef } from "@remotion/player";
 import type { ReactNode } from "react";
 import React from "react";
 import type { CompositionParameters, ProfileStats } from "../src/config";
@@ -8,6 +9,8 @@ import { useCompositionParams } from "./VideoPage/user-page";
 
 type ContextType = {
   compositionParams: CompositionParameters;
+  playerRef: React.RefObject<PlayerRef>;
+  cancelPendingPlayRef: React.RefObject<() => void>;
   story: ReturnType<typeof useStory>;
   setRocket: React.Dispatch<
     React.SetStateAction<CompositionParameters["rocket"] | null>
@@ -21,14 +24,24 @@ const UserVideoProvider: React.FC<{
   readonly user: ProfileStats;
 }> = ({ children, user }) => {
   const { compositionParams, setRocket } = useCompositionParams(user);
-  const { status, startDownload } = useVideo(compositionParams);
+  const playerRef = React.useRef<PlayerRef>(null);
+  const cancelPendingPlayRef = React.useRef<() => void>(null);
+  const pausePreview = React.useCallback(() => {
+    cancelPendingPlayRef.current?.();
+    playerRef.current?.pause();
+  }, []);
+  const { status, startDownload } = useVideo(compositionParams, pausePreview);
 
-  const { status: storyStatus, startDownload: startStoryDownload } =
-    useStory(user);
+  const { status: storyStatus, startDownload: startStoryDownload } = useStory(
+    user,
+    pausePreview,
+  );
 
   const contextValue: ContextType = React.useMemo(() => {
     return {
       compositionParams,
+      playerRef,
+      cancelPendingPlayRef,
       setRocket,
       story: { status: storyStatus, startDownload: startStoryDownload },
       status,

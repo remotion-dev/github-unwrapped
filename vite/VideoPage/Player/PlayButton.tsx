@@ -1,6 +1,7 @@
-import React, { useCallback, useRef } from "react";
+import React, { useCallback, useImperativeHandle, useRef } from "react";
 import { spring } from "remotion";
 import { isWebkit } from "../../../remotion/Opening/devices";
+import { useUserVideo } from "../../context";
 import { PlayButtonSVG } from "./PlayButtonSVG";
 import styles from "./playbutton.module.css";
 
@@ -9,11 +10,25 @@ const HIDE_ANIMATION = 500;
 export const PlayButton: React.FC<{
   readonly onPlay: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }> = ({ onPlay }) => {
+  const { cancelPendingPlayRef } = useUserVideo();
   const ref = useRef<HTMLSpanElement>(null);
+  const animationFrame = useRef<number | null>(null);
+  useImperativeHandle(
+    cancelPendingPlayRef,
+    () => () => {
+      if (animationFrame.current === null) return;
+      cancelAnimationFrame(animationFrame.current);
+      animationFrame.current = null;
+      ref.current?.style.removeProperty("scale");
+      document.body.classList.remove("videoplaying");
+    },
+    [],
+  );
 
   const onClickPlayButton: React.MouseEventHandler<HTMLButtonElement> =
     useCallback(
       (e) => {
+        if (animationFrame.current !== null) return;
         const start = Date.now();
         document.body.classList.add("videoplaying");
 
@@ -39,15 +54,16 @@ export const PlayButton: React.FC<{
           current.style.scale = String(spr);
 
           if (timePassed >= HIDE_ANIMATION) {
+            animationFrame.current = null;
             onPlay(e);
 
             return;
           }
 
-          requestAnimationFrame(loop);
+          animationFrame.current = requestAnimationFrame(loop);
         };
 
-        requestAnimationFrame(loop);
+        animationFrame.current = requestAnimationFrame(loop);
       },
       [onPlay],
     );
