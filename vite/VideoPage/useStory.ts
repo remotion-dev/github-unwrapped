@@ -34,6 +34,7 @@ export const useStory = (user: ProfileStats) => {
       if (jpeg.type !== "image/jpeg") {
         throw new Error("This browser could not encode the Story as a JPEG.");
       }
+
       return jpeg;
     },
     [user],
