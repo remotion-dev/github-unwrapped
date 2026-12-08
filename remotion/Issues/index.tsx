@@ -1,8 +1,8 @@
+import { Audio } from "@remotion/media";
 import React, { useMemo } from "react";
 import type { CalculateMetadataFunction } from "remotion";
 import {
   AbsoluteFill,
-  Audio,
   Easing,
   interpolate,
   Sequence,
@@ -15,14 +15,14 @@ import { rocketSchema } from "../../src/config";
 import { VIDEO_FPS } from "../../types/constants";
 import { Gradient } from "../Gradients/NativeGradient";
 import { Noise } from "../Noise";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { Poof, POOF_DURATION } from "../Poof";
 import {
   WIGGLE_EXIT_DURATION,
   WIGGLE_EXIT_SPRING_CONFIG,
 } from "../TopLanguages/PlaneScaleWiggle";
 import { getTotalShootDuration, TIME_BEFORE_SHOOTING } from "./constants";
-import { getAudioHits, getIssueSounds } from "./get-audio-hits";
+import { getAudioHits } from "./get-audio-hits";
 import {
   addShootDelays,
   getExplosions,
@@ -44,7 +44,6 @@ import {
   RocketComponent,
 } from "./Rocket";
 import { Ufo } from "./Ufo";
-import { UFO_ASSET } from "./UfoSvg";
 import { ZERO_ISSUES_DURATION, ZeroIssues } from "./ZeroIssues";
 
 export const issuesSchema = z.object({
@@ -82,15 +81,12 @@ export const calculateIssueDuration: CalculateMetadataFunction<
   };
 };
 
-export const getIssuesAssetsToPrefetch = () => {
-  return [...getIssueSounds(), UFO_ASSET];
-};
-
 export const Issues: React.FC<z.infer<typeof issuesSchema>> = ({
   closedIssues,
   openIssues,
   rocket,
 }) => {
+  const isMobilePreview = useIsMobilePreview();
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const totalIssues = openIssues + closedIssues;
@@ -281,7 +277,7 @@ export const Issues: React.FC<z.infer<typeof issuesSchema>> = ({
           return (
             // eslint-disable-next-line react/no-array-index-key
             <Sequence key={i} from={audioHit.delay}>
-              {isMobileDevice() ? null : <Audio src={audioHit.source} />}
+              {isMobilePreview ? null : <Audio src={audioHit.source} />}
             </Sequence>
           );
         })}

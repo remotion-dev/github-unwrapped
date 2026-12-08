@@ -99,6 +99,7 @@ const Thread = (props: { readonly thread: ThreadT }) => {
             style={{ top: orb.top, transform: `scale(${props.thread.size})` }}
           >
             <Img
+              pauseWhenLoading
               src={Orbs[orb.type - 1].source}
               style={{
                 width: Orbs[orb.type - 1].width,

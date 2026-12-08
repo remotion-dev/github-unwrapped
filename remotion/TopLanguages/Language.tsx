@@ -8,7 +8,7 @@ export const LanguagePlanet: React.FC<{
   readonly style: React.CSSProperties;
 }> = ({ planetInfo, style }) => {
   if (planetInfo.source) {
-    return <Img style={style} src={planetInfo.source} />;
+    return <Img pauseWhenLoading style={style} src={planetInfo.source} />;
   }
 
   return (

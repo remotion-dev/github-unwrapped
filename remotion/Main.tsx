@@ -1,8 +1,8 @@
+import { Audio } from "@remotion/media";
 import React, { useMemo } from "react";
 import type { CalculateMetadataFunction } from "remotion";
 import {
   AbsoluteFill,
-  Audio,
   Sequence,
   Series,
   random,
@@ -26,7 +26,7 @@ import {
   OPENING_SCENE_OUT_OVERLAP,
   OpeningScene,
 } from "./Opening";
-import { isMobileDevice } from "./Opening/devices";
+import { useIsMobilePreview } from "./Opening/devices";
 import {
   StarsAndProductivity,
   getStarsAndProductivityDuration,
@@ -111,13 +111,6 @@ const getSoundtrack = (durationInFrames: number, rocket: Rocket) => {
   return staticFile(url);
 };
 
-export const getMainAssetsToPrefetch = (
-  durationInFrames: number,
-  rocket: Rocket,
-) => {
-  return [getSoundtrack(durationInFrames, rocket)];
-};
-
 export const Main: React.FC<Schema> = ({
   corner,
   topLanguages,
@@ -138,6 +131,7 @@ export const Main: React.FC<Schema> = ({
   totalContributions,
   longestStreak,
 }) => {
+  const isMobilePreview = useIsMobilePreview();
   const { durationInFrames } = useVideoConfig();
 
   const soundTrack = useMemo(() => {
@@ -229,9 +223,9 @@ export const Main: React.FC<Schema> = ({
           <EndScene planet={planet} rocket={rocket} />
         </Series.Sequence>
       </Series>
-      {isMobileDevice() ? null : (
+      {isMobilePreview ? null : (
         <Sequence from={durationInFrames - 230}>
-          <Audio startFrom={170} src={staticFile("landing.mp3")} />
+          <Audio trimBefore={170} src={staticFile("landing.mp3")} />
         </Sequence>
       )}
     </AbsoluteFill>

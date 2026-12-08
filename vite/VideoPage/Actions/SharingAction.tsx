@@ -39,6 +39,7 @@ export const SharingAction: React.FC<{
   icon?: (params: { width: number; color: string }) => ReactNode;
   label: string;
   onClick?: () => void;
+  disabled?: boolean;
   style?: React.CSSProperties;
   className?: string;
 }> = (props) => {
@@ -54,6 +55,7 @@ export const SharingAction: React.FC<{
       }}
       className={props.className}
       onClick={props.onClick}
+      disabled={props.disabled}
     >
       <div
         style={{

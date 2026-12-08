@@ -5,7 +5,7 @@ export const COCKPIT_IMAGE = staticFile("cockpit.png");
 export const Cockpit = () => {
   return (
     <AbsoluteFill>
-      <Img src={COCKPIT_IMAGE} />
+      <Img pauseWhenLoading src={COCKPIT_IMAGE} />
     </AbsoluteFill>
   );
 };

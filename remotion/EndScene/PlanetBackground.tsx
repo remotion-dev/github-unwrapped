@@ -6,15 +6,7 @@ import { Gradient } from "../Gradients/NativeGradient";
 import { Noise } from "../Noise";
 import { planetToGradient } from "../planets";
 import { GoldPlanetShine } from "./GoldPlanetShine";
-import { Orbs, Threads } from "./Threads";
-
-export const prefetchPlanetLandingBackground = (planet: Planet): string[] => {
-  if (planet === "Gold") {
-    return [GOLD_PLANET_BG, ...Orbs.map((o) => o.source)];
-  }
-
-  return [];
-};
+import { Threads } from "./Threads";
 
 export const PlanetBackground: React.FC<{
   readonly planet: Planet;
@@ -34,7 +26,7 @@ export const PlanetBackground: React.FC<{
         {planet !== "Gold" && <Gradient gradient={planetToGradient(planet)} />}
         {planet === "Gold" && (
           <>
-            <Img src={GOLD_PLANET_BG} />
+            <Img pauseWhenLoading src={GOLD_PLANET_BG} />
             <Threads />
             <GoldPlanetShine />
           </>

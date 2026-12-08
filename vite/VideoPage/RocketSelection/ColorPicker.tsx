@@ -54,7 +54,7 @@ export const ColorPicker: React.FC<{
     <Button
       ref={ref}
       style={dynamicPickerStyle}
-      onClick={() => setRocket(color)}
+      onClick={color === rocket ? undefined : () => setRocket(color)}
     >
       <div
         style={{

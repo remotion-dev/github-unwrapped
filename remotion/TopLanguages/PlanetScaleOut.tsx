@@ -1,8 +1,8 @@
+import { Audio } from "@remotion/media";
 import { scalePath, translatePath } from "@remotion/paths";
 import { makePie } from "@remotion/shapes";
 import {
   AbsoluteFill,
-  Audio,
   Easing,
   Sequence,
   interpolate,
@@ -15,7 +15,7 @@ import type { Corner } from "../../src/config";
 import { cornerType, languageSchema, rocketSchema } from "../../src/config";
 import { Gradient } from "../Gradients/NativeGradient";
 import { Noise } from "../Noise";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { moveAlongLine } from "../move-along-line";
 import { LanguagePlanet } from "./Language";
 import { LanguageDescription } from "./LanguageDescription";
@@ -133,6 +133,7 @@ export const PlanetScaleOut: React.FC<z.infer<typeof zoomOutSchema>> = ({
 }) => {
   const planetInfo = computePlanetInfo(language);
   const { width, height } = useVideoConfig();
+  const isMobilePreview = useIsMobilePreview();
   const frame = useCurrentFrame();
 
   const { path } = makePie({
@@ -182,9 +183,9 @@ export const PlanetScaleOut: React.FC<z.infer<typeof zoomOutSchema>> = ({
 
   return (
     <AbsoluteFill>
-      {isMobileDevice() ? null : (
+      {isMobilePreview ? null : (
         <Audio
-          startFrom={10}
+          trimBefore={10}
           src={staticFile("first-flyby.mp3")}
           volume={0.5}
         />

@@ -18,17 +18,19 @@ const SevenSegmentFace = new FontFace(
   `url("${staticFile("Seven Segment.ttf")}") format("truetype")`,
 );
 
+export const ensureMonaSans = async () => {
+  document.fonts.add(await MonaSansFace.load());
+};
+
 let injected = false;
 
 export const injectFont = () => {
   if (!injected && typeof document !== "undefined") {
     const handle = delayRender();
     injected = true;
-    Promise.all([MonaSansFace.load(), SevenSegmentFace.load()]).then(
-      (fonts) => {
-        fonts.forEach((f) => {
-          document.fonts.add(f);
-        });
+    Promise.all([ensureMonaSans(), SevenSegmentFace.load()]).then(
+      ([, sevenSegment]) => {
+        document.fonts.add(sevenSegment);
         continueRender(handle);
       },
     );

@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { getFlame } from "../../../remotion/Opening/TakeOff";
+import { getFlame } from "../../../remotion/RocketFlame";
 import { getSideRocketSource } from "../../../remotion/Spaceship";
 import type { Rocket } from "../../../src/config";
 
@@ -22,7 +22,7 @@ export const ModalRocket: React.FC<{
     return getSideRocketSource(rocket);
   }, [rocket]);
 
-  const fireSource = rocket ? getFlame(rocket) : undefined;
+  const fireSource = rocket ? getFlame(rocket, "native") : undefined;
 
   return (
     <div style={rocketWrapper}>

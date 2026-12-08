@@ -1,7 +1,7 @@
+import { Audio } from "@remotion/media";
 import React from "react";
 import {
   AbsoluteFill,
-  Audio,
   Sequence,
   interpolate,
   spring,
@@ -10,35 +10,26 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { z } from "zod";
-import type { Rocket } from "../../src/config";
 import { Gradient } from "../Gradients/NativeGradient";
 import { Noise } from "../Noise";
-import { BACKGROUND_MOUNTAINS_IMAGE, BackgroundMountains } from "./Background";
-import { FOREGROUND_IMAGE, Foreground } from "./Foreground";
-import { TakeOff, getTakeOffAssetToPrefetch } from "./TakeOff";
+import { BackgroundMountains } from "./Background";
+import { Foreground } from "./Foreground";
+import { TakeOff } from "./TakeOff";
 import { OpeningTitle } from "./Title";
 import { accentColorToGradient, type openingTitleSchema } from "./TitleImage";
-import { isMobileDevice } from "./devices";
+import { useIsMobilePreview } from "./devices";
 
 export const OPENING_SCENE_LENGTH = 130;
 export const OPENING_SCENE_OUT_OVERLAP = 10;
 
 const LAUNCH_SOUND = staticFile("rocket-launch.mp3");
 
-export const getOpeningAssetsToPrefetch = (rocket: Rocket) => {
-  return [
-    LAUNCH_SOUND,
-    ...getTakeOffAssetToPrefetch(rocket),
-    FOREGROUND_IMAGE,
-    BACKGROUND_MOUNTAINS_IMAGE,
-  ];
-};
-
 const OpeningSceneFull: React.FC<z.infer<typeof openingTitleSchema>> = ({
   login,
   startAngle,
   rocket,
 }) => {
+  const isMobilePreview = useIsMobilePreview();
   const { fps, durationInFrames } = useVideoConfig();
   const frame = useCurrentFrame();
 
@@ -65,9 +56,9 @@ const OpeningSceneFull: React.FC<z.infer<typeof openingTitleSchema>> = ({
         alignItems: "center",
       }}
     >
-      {isMobileDevice() ? null : (
+      {isMobilePreview ? null : (
         <Sequence from={-20}>
-          <Audio startFrom={0} src={LAUNCH_SOUND} />
+          <Audio trimBefore={0} src={LAUNCH_SOUND} />
         </Sequence>
       )}
       <AbsoluteFill
@@ -121,6 +112,7 @@ export const OpeningScene: React.FC<z.infer<typeof openingTitleSchema>> = ({
   startAngle,
   rocket,
 }) => {
+  const isMobilePreview = useIsMobilePreview();
   const { width, fps, durationInFrames: actualDuration } = useVideoConfig();
   const frame = useCurrentFrame();
   const delay = 10;
@@ -156,7 +148,7 @@ export const OpeningScene: React.FC<z.infer<typeof openingTitleSchema>> = ({
       }}
     >
       <OpeningSceneFull startAngle={startAngle} login={login} rocket={rocket} />
-      {isMobileDevice() ? null : (
+      {isMobilePreview ? null : (
         <Sequence from={actualDuration - 60}>
           <Audio src={staticFile("first-whoosh.mp3")} volume={0.5} />
         </Sequence>

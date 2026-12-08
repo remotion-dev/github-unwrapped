@@ -50,7 +50,7 @@ const schema = z.array(z.number());
 export const BarChart: React.FC<{
   readonly graphData: z.infer<typeof schema>;
 }> = ({ graphData }) => {
-  const highest = Math.max(...graphData.map((g) => g));
+  const highest = Math.max(1, ...graphData);
 
   return (
     <div
@@ -63,12 +63,12 @@ export const BarChart: React.FC<{
         transform: "scale(0.8)",
       }}
     >
-      {graphData.map((_, i) => {
+      {graphData.map((value, i) => {
         return (
           <Bar
             // eslint-disable-next-line react/no-array-index-key
             key={i}
-            progress={_ / highest}
+            progress={value / highest}
             letter={["M", "T", "W", "T", "F", "S", "S"][i]}
             most={i === 0}
           />

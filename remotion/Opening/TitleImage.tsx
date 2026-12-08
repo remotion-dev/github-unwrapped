@@ -25,7 +25,7 @@ export const accentColorToGradient = (): GradientType => {
 };
 
 export const getAvatarImage = (login: string) => {
-  return `https://github.com/${login}.png`;
+  return `https://avatars.githubusercontent.com/${encodeURIComponent(login)}`;
 };
 
 export const TitleImage: React.FC<z.infer<typeof openingTitleSchema>> = ({
@@ -54,6 +54,8 @@ export const TitleImage: React.FC<z.infer<typeof openingTitleSchema>> = ({
       }}
     >
       <Img
+        pauseWhenLoading
+        crossOrigin="anonymous"
         src={getAvatarImage(login)}
         style={{
           width: 160,

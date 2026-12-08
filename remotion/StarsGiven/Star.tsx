@@ -1,32 +1,20 @@
+import { Audio } from "@remotion/media";
 import React from "react";
 import {
   AbsoluteFill,
-  Audio,
   Sequence,
   interpolate,
   staticFile,
   useCurrentFrame,
 } from "remotion";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { StarSprite } from "../StarSprite";
-import { COCKPIT_IMAGE } from "./CockpitSVG";
-import { SHINES_ASSETS } from "./Shines";
-import { SHINY_STAR_OUTLINE_ASSET } from "./ShinyStarOutline";
 
 const MOVE_AIM = 100;
 
 export const ANIMATION_DURATION_PER_STAR = 20;
 
 const WINDSHIELD_HIT_SOUNDS = [staticFile("glockenspiel-3.mp3")];
-
-export const starsAssetsToPreload = () => {
-  return [
-    ...WINDSHIELD_HIT_SOUNDS,
-    SHINES_ASSETS,
-    SHINY_STAR_OUTLINE_ASSET,
-    COCKPIT_IMAGE,
-  ];
-};
 
 export const getStarBurstFirstFrame = ({
   hitSpaceship,
@@ -45,6 +33,7 @@ export const Star: React.FC<{
   readonly angle: number;
   readonly hitSpaceship: null | { index: number };
 }> = ({ duration, angle, hitSpaceship }) => {
+  const isMobilePreview = useIsMobilePreview();
   const frame = useCurrentFrame();
 
   const randomRadius = hitSpaceship ? 200 : 400;
@@ -98,10 +87,10 @@ export const Star: React.FC<{
           }}
         >
           <StarSprite burstFrame={hitSpaceship ? stop : undefined} />
-          {hitSpaceship && !isMobileDevice() ? (
+          {hitSpaceship && !isMobilePreview ? (
             <Sequence from={stop}>
               <Audio
-                startFrom={3}
+                trimBefore={3}
                 src={
                   WINDSHIELD_HIT_SOUNDS[
                     hitSpaceship.index % WINDSHIELD_HIT_SOUNDS.length

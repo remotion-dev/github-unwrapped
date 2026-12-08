@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import type { TopLanguage } from "../../src/config";
+import type { z } from "zod";
+import type { ogImageSchema } from "../../src/config";
 import {
   BoxHighlight,
   PinkHighlightBox,
@@ -13,17 +14,45 @@ import { Planets } from "./Planets";
 import { Stars } from "./Stars";
 import { Title } from "./Title";
 
-export const Overlay: React.FC<{
-  readonly issues: number;
-  readonly contributionData: number[];
-  readonly weekdays: number[];
-  readonly pullRequests: number;
-  readonly stars: number;
-  readonly login: string;
-  readonly topLanguage: TopLanguage | null;
-  readonly longestStreak: number;
-  readonly totalContributions: number;
-}> = ({
+export const StoryCard: React.FC<{
+  readonly children?: React.ReactNode;
+  readonly withBackground?: boolean;
+}> = ({ children, withBackground = true }) => {
+  return (
+    <AbsoluteFill
+      style={{
+        padding: 20,
+        backgroundColor: withBackground
+          ? "rgba(255, 255, 255, 0.1)"
+          : undefined,
+        borderRadius: 30,
+        border: "1px solid",
+        borderColor: withBackground
+          ? "rgba(255, 255, 255, 0.1)"
+          : "transparent",
+      }}
+    >
+      {withBackground ? (
+        <>
+          <BoxHighlight />
+          <PinkHighlightBox />
+        </>
+      ) : null}
+      <div
+        style={{
+          background: withBackground ? PANE_BACKGROUND : undefined,
+          borderRadius: 10,
+          height: "100%",
+          width: "100%",
+        }}
+      >
+        {children}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const StoryStats: React.FC<z.infer<typeof ogImageSchema>> = ({
   issues,
   contributionData,
   weekdays,
@@ -35,58 +64,40 @@ export const Overlay: React.FC<{
   totalContributions,
 }) => {
   return (
-    <AbsoluteFill
-      style={{
-        padding: 20,
-        backgroundColor: "rgba(255, 255, 255, 0.1)",
-        borderRadius: 30,
-        border: "1px solid rgba(255, 255, 255, 0.1)",
-      }}
-    >
-      <BoxHighlight />
-      <PinkHighlightBox />
+    <>
+      <Title login={login} />
       <div
         style={{
-          background: PANE_BACKGROUND,
-          borderRadius: 10,
-          height: "100%",
-          width: "100%",
+          display: "flex",
+          flexDirection: "row",
+          borderBottom: `1px solid rgb(183, 171, 239)`,
         }}
       >
-        <Title login={login} />
+        <Stars stars={stars} label="Repos starred" icon="stars" />
         <div
           style={{
-            display: "flex",
-            flexDirection: "row",
-            borderBottom: `1px solid rgb(183, 171, 239)`,
+            width: 1,
+            height: 160,
+            backgroundColor: "rgb(183, 171, 239)",
           }}
-        >
-          <Stars stars={stars} label="Repos starred" icon="stars" />
-          <div
-            style={{
-              width: 1,
-              height: 160,
-              backgroundColor: "rgb(183, 171, 239)",
-            }}
-          />
-          <Stars stars={pullRequests} label="PRs merged" icon="pulls" />
-        </div>
-        <Issues issues={issues} />
-        {topLanguage ? <Planets topLanguage={topLanguage} /> : null}
-        <div
-          style={{
-            borderBottom: `1px solid rgb(183, 171, 239)`,
-          }}
-        >
-          <BarChart graphData={weekdays} />
-        </div>
-        <ContributionGraphic
-          login={login}
-          longestStreak={longestStreak}
-          totalContributions={totalContributions}
-          graphData={contributionData}
         />
+        <Stars stars={pullRequests} label="PRs merged" icon="pulls" />
       </div>
-    </AbsoluteFill>
+      <Issues issues={issues} />
+      {topLanguage ? <Planets topLanguage={topLanguage} /> : null}
+      <div
+        style={{
+          borderBottom: `1px solid rgb(183, 171, 239)`,
+        }}
+      >
+        <BarChart graphData={weekdays} />
+      </div>
+      <ContributionGraphic
+        login={login}
+        longestStreak={longestStreak}
+        totalContributions={totalContributions}
+        graphData={contributionData}
+      />
+    </>
   );
 };

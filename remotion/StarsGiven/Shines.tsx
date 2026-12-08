@@ -78,7 +78,7 @@ export const Shine: React.FC<z.infer<typeof shineSchema>> = ({
   return (
     <AbsoluteFill style={style}>
       <AbsoluteFill style={inner}>
-        <Img style={img} src={SHINES_ASSETS} />
+        <Img pauseWhenLoading style={img} src={SHINES_ASSETS} />
       </AbsoluteFill>{" "}
       {showHelpers ? (
         <div

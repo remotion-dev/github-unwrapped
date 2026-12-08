@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { InstagramIcon } from "../../../icons/InstagramIcon";
 import { LinkedInIcon } from "../../../icons/LinkedInIcon";
 import { XIcon } from "../../../icons/XIcon";
 import { userRoute, videoRoute } from "../../routing";
 import { SharingAction } from "./SharingAction";
+import { StoryDownloadButton } from "./StoryDownloadButton";
 import styles from "./styles.module.css";
 
 export const twitterSharingLink = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
@@ -42,13 +42,7 @@ export const SharingActions: React.FC<{}> = () => {
           style={{ width: "100%", justifyContent: "flex-start", padding: 0 }}
         />
       </Link>
-      <a href={`/ig/${username}.jpg`}>
-        <SharingAction
-          icon={(params) => <InstagramIcon {...params} />}
-          label="Download story (image)"
-          style={{ width: "100%", justifyContent: "flex-start", padding: 0 }}
-        />
-      </a>
+      <StoryDownloadButton />
     </div>
   );
 };

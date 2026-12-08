@@ -45,6 +45,7 @@ export const GlowStick: React.FC<{
   return (
     <AbsoluteFill>
       <Img
+        pauseWhenLoading
         style={{
           width: IMAGE_WIDTH,
           height: IMAGE_HEIGHT,

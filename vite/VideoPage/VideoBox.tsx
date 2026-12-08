@@ -6,7 +6,6 @@ import type { z } from "zod";
 import type { Rocket, compositionSchema } from "../../src/config";
 import { Box, BoxInner } from "../Box/Box";
 import { BoxHighlight, PinkHighlightBox } from "../HomeBox/BoxHighlight";
-import { useUserVideo } from "../context";
 import { MobileActionsContainer } from "./MobileActionsContainer";
 import { PlayerContainer } from "./Player/Player";
 import { RocketPickerModal } from "./RocketSelection/RocketPickerModal";
@@ -23,8 +22,6 @@ export const VideoBox: React.FC<{
 }> = ({ inputProps, rocket, setRocket, isModalOpen, setIsModalOpen }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const playerRef = useRef<PlayerRef>(null);
-
-  const { status } = useUserVideo();
 
   const modalElement = document.getElementById("rocketModal");
   if (!modalElement) {
@@ -71,7 +68,6 @@ export const VideoBox: React.FC<{
               rocket={rocket}
               setIsPlaying={setIsPlaying}
               playerRef={playerRef}
-              status={status}
             />
             <MobileActionsContainer />
           </div>

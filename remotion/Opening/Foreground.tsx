@@ -8,6 +8,6 @@ export const Foreground = () => (
       justifyContent: "flex-end",
     }}
   >
-    <Img style={{ width: "100%" }} src={FOREGROUND_IMAGE} />
+    <Img pauseWhenLoading style={{ width: "100%" }} src={FOREGROUND_IMAGE} />
   </AbsoluteFill>
 );

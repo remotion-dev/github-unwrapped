@@ -1,74 +1,55 @@
-import { useCallback, useEffect, useState } from "react";
-import type { z } from "zod";
-import type { RenderRequest, RenderResponse, Rocket } from "../../src/config";
+import { useCallback } from "react";
+import { Main, calculateDuration } from "../../remotion/Main";
+import type { CompositionParameters } from "../../src/config";
+import { YEAR_TO_REVIEW } from "../../src/helpers/year";
+import { VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "../../types/constants";
+import { useRenderDownload } from "./useRenderDownload";
 
-const renderVideo = async (
-  renderRequest: z.infer<typeof RenderRequest>,
-  signal: AbortSignal,
-): Promise<RenderResponse> => {
-  const res = await fetch("/api/render", {
-    method: "post",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(renderRequest),
-    signal,
-  });
-  const json = await res.json();
-  return json;
-};
+export const downloadFilename = `github-unwrapped-${YEAR_TO_REVIEW}.mp4`;
 
-export type RenderStatus =
-  | {
-      type: "querying";
-    }
-  | {
-      type: "error-querying";
-      err: Error;
-    }
-  | RenderResponse;
-
-export const useVideo = ({
-  username,
-  theme,
-}: {
-  theme: Rocket;
-  username: string;
-}) => {
-  const [status, setStatus] = useState<RenderStatus>({ type: "querying" });
-
-  const queryState = useCallback(
-    async (signal: AbortSignal) => {
-      try {
-        const res = await renderVideo(
-          {
-            theme,
-            username,
-          },
-          signal,
+export const useVideo = (inputProps: CompositionParameters) => {
+  const render = useCallback(
+    async (signal: AbortSignal, onProgress: (progress: number) => void) => {
+      const { canRenderMediaOnWeb, renderMediaOnWeb } =
+        await import("@remotion/web-renderer");
+      signal.throwIfAborted();
+      const format = {
+        container: "mp4",
+        videoCodec: "h264",
+        audioCodec: "aac",
+      } as const;
+      const capability = await canRenderMediaOnWeb({
+        ...format,
+        width: VIDEO_WIDTH,
+        height: VIDEO_HEIGHT,
+      });
+      signal.throwIfAborted();
+      if (!capability.canRender) {
+        throw new Error(
+          "This browser cannot export an MP4. Try another browser.",
         );
-        setStatus(res);
-        if (res.type === "render-running" && !signal.aborted) {
-          setTimeout(() => queryState(signal), 1000);
-        }
-      } catch (err) {
-        if (!signal.aborted) {
-          setStatus({ type: "error-querying", err: err as Error });
-        }
       }
+
+      const result = await renderMediaOnWeb({
+        ...format,
+        composition: {
+          id: "Main",
+          component: Main,
+          defaultProps: inputProps,
+          durationInFrames: calculateDuration(inputProps),
+          fps: VIDEO_FPS,
+          width: VIDEO_WIDTH,
+          height: VIDEO_HEIGHT,
+        },
+        inputProps,
+        signal,
+        licenseKey: import.meta.env.VITE_REMOTION_LICENSE_KEY || null,
+        isProduction: import.meta.env.PROD,
+        onProgress: ({ progress }) => onProgress(progress),
+      });
+      return result.getBlob();
     },
-    [theme, username],
+    [inputProps],
   );
-
-  useEffect(() => {
-    setStatus({ type: "querying" });
-
-    const controller = new AbortController();
-    queryState(controller.signal);
-    return () => {
-      controller.abort();
-    };
-  }, [theme, queryState, username]);
-
-  return status;
+  return useRenderDownload(render, downloadFilename);
 };

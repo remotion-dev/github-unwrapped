@@ -1,8 +1,8 @@
+import { Audio } from "@remotion/media";
 import { noise2D } from "@remotion/noise";
 import type { SpringConfig } from "remotion";
 import {
   AbsoluteFill,
-  Audio,
   Sequence,
   interpolate,
   spring,
@@ -14,7 +14,7 @@ import { z } from "zod";
 import { languageSchema, rocketSchema } from "../../src/config";
 import { Gradient } from "../Gradients/NativeGradient";
 import { Noise } from "../Noise";
-import { isMobileDevice } from "../Opening/devices";
+import { useIsMobilePreview } from "../Opening/devices";
 import { FlyRocketIntoPlanet } from "./FlyRocketIntoPlanet";
 import { LanguagePlanet } from "./Language";
 import { LanguageDescription } from "./LanguageDescription";
@@ -42,6 +42,7 @@ export const PlanetScaleWiggle: React.FC<z.infer<typeof wiggleSchema>> = ({
 }) => {
   const planetInfo = computePlanetInfo(language);
 
+  const isMobilePreview = useIsMobilePreview();
   const { fps, durationInFrames } = useVideoConfig();
   const frame = useCurrentFrame();
 
@@ -87,7 +88,7 @@ export const PlanetScaleWiggle: React.FC<z.infer<typeof wiggleSchema>> = ({
         transform: `scale(${scaleDivided}) translateY(${translateX}px)`,
       }}
     >
-      {isMobileDevice() ? null : (
+      {isMobilePreview ? null : (
         <Sequence from={10}>
           <Audio src={staticFile("wham.mp3")} />
         </Sequence>
