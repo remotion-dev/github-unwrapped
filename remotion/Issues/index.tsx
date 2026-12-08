@@ -216,18 +216,28 @@ export const Issues: React.FC<z.infer<typeof issuesSchema>> = ({
       </AbsoluteFill>
       <AbsoluteFill style={{ transform: `translateY(${yOffset}px)` }}>
         {withShootDurations.map((p, i) => {
+          const firstVisibleFrame = Math.floor(p.shootDelay) + 1;
+          const shootDuration = getShootDuration(shots);
+          const visibleDuration =
+            p.shootDelay + shootDuration - firstVisibleFrame;
+          if (visibleDuration <= 0) {
+            return null;
+          }
+
           return (
             <Sequence
               // eslint-disable-next-line react/no-array-index-key
               key={i}
               showInTimeline={false}
-              durationInFrames={getShootDuration(shots) + p.shootDelay}
+              from={firstVisibleFrame}
+              trimBefore={firstVisibleFrame}
+              durationInFrames={visibleDuration}
             >
               <GlowStick
                 shootDelay={p.shootDelay}
                 targetX={p.endX}
                 targetY={p.endY}
-                duration={getShootDuration(shots)}
+                duration={shootDuration}
               />
             </Sequence>
           );

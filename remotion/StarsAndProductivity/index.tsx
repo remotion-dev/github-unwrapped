@@ -102,23 +102,33 @@ export const StarsAndProductivity: React.FC<
     TABLET_SCENE_ENTER_ANIMATION_DELAY +
     TABLET_SCENE_ENTER_ANIMATION;
 
+  // Resume the cockpit on its original timeline after the tablet hides.
+  const cockpitReturnFrame = timeUntilTabletHides + 1;
+  const stars = (
+    <StarsGiven
+      starsGiven={starsGiven}
+      showCockpit={showCockpit}
+      style={style}
+      topWeekday={topWeekday}
+      topHour={topHour}
+      graphData={graphData}
+      totalPullRequests={totalPullRequests}
+      login={login}
+      sampleStarredRepos={sampleStarredRepos}
+      timeUntilTabletHides={timeUntilTabletHides}
+      timeUntilTabletHasEntered={timeUntilTabletIsEntered}
+    />
+  );
+
   return (
     <AbsoluteFill style={{}}>
-      {frame < timeUntilTabletIsEntered || frame > timeUntilTabletHides ? (
-        <StarsGiven
-          starsGiven={starsGiven}
-          showCockpit={showCockpit}
-          style={style}
-          topWeekday={topWeekday}
-          topHour={topHour}
-          graphData={graphData}
-          totalPullRequests={totalPullRequests}
-          login={login}
-          sampleStarredRepos={sampleStarredRepos}
-          timeUntilTabletHides={timeUntilTabletHides}
-          timeUntilTabletHasEntered={timeUntilTabletIsEntered}
-        />
-      ) : null}
+      {frame < timeUntilTabletIsEntered ? (
+        stars
+      ) : (
+        <Sequence from={cockpitReturnFrame} trimBefore={cockpitReturnFrame}>
+          {stars}
+        </Sequence>
+      )}
       <Sequence
         from={starFlyDuration}
         durationInFrames={TABLET_SCENE_LENGTH + TABLET_SCENE_HIDE_ANIMATION}

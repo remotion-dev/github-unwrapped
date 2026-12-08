@@ -3,6 +3,11 @@ import React from "react";
 import { Img, staticFile, useCurrentFrame } from "remotion";
 import { z } from "zod";
 
+// The sprite stacks the original PNGs in 119 × 172 cells, aligned to the left.
+// Scale each glyph to the display slot just as the individual images were scaled.
+const glyphWidths = [119, 108, 119, 111, 119, 119, 119, 111, 119, 119];
+const spriteCellWidth = 119;
+
 export const sevenSegmentSchema = z.object({
   num: z.number().min(0),
   fontSize: z.number().min(0),
@@ -27,10 +32,10 @@ export const SevenSegment: React.FC<z.infer<typeof sevenSegmentSchema>> = ({
         flexDirection: "row",
       }}
     >
-      {new Array(digits).fill(true).map((n, i) => {
+      {Array.from({ length: digits }, (_, i) => {
         const opacity = ((noise2D(i + "x", frame / 15, 0) + 1) / 2) * 0.3 + 0.7;
 
-        const digit = fullNum[i];
+        const digit = Number(fullNum[i]);
         const allBeforeAreZeroes = fullNum
           .slice(0, i + 1)
           .split("")
@@ -41,7 +46,7 @@ export const SevenSegment: React.FC<z.infer<typeof sevenSegmentSchema>> = ({
         return (
           <div
             // eslint-disable-next-line react/no-array-index-key
-            key={i + n}
+            key={i}
             style={{
               aspectRatio: "119 / 172",
               display: "inline-block",
@@ -50,6 +55,7 @@ export const SevenSegment: React.FC<z.infer<typeof sevenSegmentSchema>> = ({
               marginLeft: -fontSize / 15,
               marginRight: -fontSize / 15,
               position: "relative",
+              overflow: "hidden",
             }}
           >
             <Img
@@ -62,19 +68,18 @@ export const SevenSegment: React.FC<z.infer<typeof sevenSegmentSchema>> = ({
               }}
               src={staticFile(`sevensegment/background.png`)}
             />
-            {allBeforeAreZeroes ? null : (
-              <Img
-                pauseWhenLoading
-                style={{
-                  height: fontSize,
-                  opacity,
-                  right: 0,
-                  position: "absolute",
-                  aspectRatio: "119 / 172",
-                }}
-                src={staticFile(`sevensegment/${digit}.png`)}
-              />
-            )}
+            <Img
+              pauseWhenLoading
+              src={staticFile("sevensegment/digits.png")}
+              style={{
+                position: "absolute",
+                left: 0,
+                top: -digit * fontSize,
+                width: `${(spriteCellWidth / glyphWidths[digit]) * 100}%`,
+                height: glyphWidths.length * fontSize,
+                opacity: allBeforeAreZeroes ? 0 : opacity,
+              }}
+            />
           </div>
         );
       })}

@@ -35,10 +35,17 @@ export const RotatingPlanet: React.FC<{
 
   return (
     <div>
-      <Series>
+      <Series
+        layout="absolute-fill"
+        style={{
+          ...planetStyle,
+          position: "relative",
+          display: "inline-block",
+        }}
+      >
         {sortedRandomly.map((Planet, i) => (
           // eslint-disable-next-line react/no-array-index-key
-          <Series.Sequence key={i} durationInFrames={16} layout="none">
+          <Series.Sequence key={i} durationInFrames={16}>
             <LanguagePlanet planetInfo={Planet} style={planetStyle} />
           </Series.Sequence>
         ))}
