@@ -17,6 +17,7 @@ export const useStory = (user: ProfileStats) => {
       signal.throwIfAborted();
       const inputProps = computeSocialImageProps(user);
       const result = await renderStillOnWeb({
+        allowHtmlInCanvas: true,
         composition: {
           id: "ig-story",
           component: BrowserIgStory,
