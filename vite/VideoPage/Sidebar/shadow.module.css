@@ -1,9 +1,18 @@
+.downloadContainer {
+  width: 100%;
+  min-width: 0;
+}
+
 .newdownload {
   position: relative;
   width: 100%;
   display: block;
   padding: 0;
   height: 48px;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .newdownload::before {
@@ -23,4 +32,22 @@
   padding: 1px;
   z-index: 0;
   filter: blur(15px);
+}
+
+.newdownload:disabled {
+  cursor: progress;
+}
+
+.downloadLabel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: inherit;
+  background: white;
+  color: var(--pane-text);
+  font-size: 16px;
+  font-weight: bold;
 }

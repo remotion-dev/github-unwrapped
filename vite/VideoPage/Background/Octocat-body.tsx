@@ -1,15 +1,13 @@
 import { getLength, getPointAtLength } from "@remotion/paths";
-import { createRef } from "react";
-
-export const bodyRef = createRef<SVGGElement>();
 
 export const OctocatBody: React.FC<{
+  bodyRef?: React.Ref<SVGGElement>;
   d: string;
   progress: number;
   endOffsetX: number;
   endOffsetY: number;
   rotation: number;
-}> = ({ d, progress, endOffsetX, endOffsetY, rotation }) => {
+}> = ({ bodyRef, d, progress, endOffsetX, endOffsetY, rotation }) => {
   const length = getLength(d);
   const endPosition = getPointAtLength(d, length);
 

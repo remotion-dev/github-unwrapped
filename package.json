@@ -24,6 +24,7 @@
     "@remotion/player": "4.0.549",
     "@remotion/shapes": "4.0.549",
     "@remotion/transitions": "4.0.549",
+    "@remotion/web-renderer": "4.0.549",
     "@remotion/zod-types": "4.0.549",
     "@sentry/cli": "^2.22.3",
     "@sentry/node": "^7.83.0",

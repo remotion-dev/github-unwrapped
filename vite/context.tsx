@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import React from "react";
 import type { CompositionParameters, ProfileStats } from "../src/config";
 import { NotFound } from "./NotFound/NotFound";
-import type { RenderStatus } from "./VideoPage/useVideo";
 import { useVideo } from "./VideoPage/useVideo";
 import { useCompositionParams } from "./VideoPage/user-page";
 
@@ -11,8 +10,7 @@ type ContextType = {
   setRocket: React.Dispatch<
     React.SetStateAction<CompositionParameters["rocket"] | null>
   >;
-  status: RenderStatus;
-};
+} & ReturnType<typeof useVideo>;
 
 const UserVideoContext = React.createContext<ContextType | null>(null);
 
@@ -21,18 +19,16 @@ const UserVideoProvider: React.FC<{
   readonly user: ProfileStats;
 }> = ({ children, user }) => {
   const { compositionParams, setRocket } = useCompositionParams(user);
-  const status = useVideo({
-    theme: compositionParams.rocket,
-    username: compositionParams.login,
-  });
+  const { status, startDownload } = useVideo(compositionParams);
 
   const contextValue: ContextType = React.useMemo(() => {
     return {
       compositionParams,
       setRocket,
       status,
+      startDownload,
     };
-  }, [compositionParams, setRocket, status]);
+  }, [compositionParams, setRocket, status, startDownload]);
 
   return (
     <UserVideoContext.Provider value={contextValue}>

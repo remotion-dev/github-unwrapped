@@ -1,7 +1,6 @@
 import { noise2D } from "@remotion/noise";
 import { serializeInstructions } from "@remotion/paths";
-import React, { useEffect, useMemo } from "react";
-import { bodyRef } from "./Octocat-body";
+import React, { useEffect, useId, useMemo, useRef } from "react";
 
 const OCTOCAT_ANCHOR_X = 1119.44;
 const OCTOCAT_ANCHOR_Y = 825.73;
@@ -111,11 +110,10 @@ const octocatLinePath = (
   ]);
 };
 
-const octocatLineRef = React.createRef<SVGPathElement>();
-
 type Props =
   | {
       mode: "imperative";
+      bodyRef: React.RefObject<SVGGElement>;
     }
   | {
       mode: "remotion";
@@ -123,37 +121,32 @@ type Props =
     };
 
 export const OctocatLine: React.FC<Props> = (props) => {
+  const octocatLineRef = useRef<SVGPathElement>(null);
+  const gradientId = `background-octocat-${useId()}`;
+  const bodyRef = props.mode === "imperative" ? props.bodyRef : null;
+
   useEffect(() => {
-    if (props.mode !== "imperative") {
+    const line = octocatLineRef.current;
+    const body = bodyRef?.current;
+    if (!line || !body) {
       return;
     }
 
     let time = 0;
-    let cancel: null | number = null;
+    let requestId: number;
 
-    const set = () => {
+    const animate = () => {
       time++;
-      if (!bodyRef.current) {
-        throw new Error("bodyRef.current is null");
-      }
-
       const { x, y, transformOrigin, transform } = getBodyTranslation(time);
-      octocatLineRef.current?.setAttribute("d", octocatLinePath(time, x, y));
-      bodyRef.current.style.transformOrigin = transformOrigin;
-      bodyRef.current.style.transform = transform;
-      cancel = requestAnimationFrame(set);
+      line.setAttribute("d", octocatLinePath(time, x, y));
+      body.style.transformOrigin = transformOrigin;
+      body.style.transform = transform;
+      requestId = requestAnimationFrame(animate);
     };
 
-    requestAnimationFrame(() => {
-      set();
-    });
-
-    return () => {
-      if (cancel) {
-        cancelAnimationFrame(cancel);
-      }
-    };
-  }, [props.mode]);
+    requestId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(requestId);
+  }, [bodyRef]);
 
   const remotionAnim = useMemo(() => {
     if (props.mode !== "remotion") {
@@ -172,7 +165,7 @@ export const OctocatLine: React.FC<Props> = (props) => {
         <path
           ref={octocatLineRef}
           d={octocatLinePath(0, 0, 0)}
-          stroke="url(#octocatgradient)"
+          stroke={`url(#${gradientId})`}
           strokeWidth="4"
           strokeMiterlimit="10"
           strokeLinecap="round"
@@ -184,7 +177,7 @@ export const OctocatLine: React.FC<Props> = (props) => {
             transformOrigin: remotionAnim!.anim.transformOrigin,
             transform: remotionAnim!.anim.transform,
           }}
-          stroke="url(#octocatgradient)"
+          stroke={`url(#${gradientId})`}
           strokeWidth="4"
           strokeMiterlimit="10"
         />
@@ -192,7 +185,7 @@ export const OctocatLine: React.FC<Props> = (props) => {
 
       <defs>
         <linearGradient
-          id="octocatgradient"
+          id={gradientId}
           x1="1118.7"
           y1="720.3"
           x2="1450.77"
