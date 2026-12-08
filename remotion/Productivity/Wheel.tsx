@@ -72,13 +72,18 @@ export const Wheel: React.FC<{
           <Audio src={staticFile("stop.mp3")} volume={0.3} />
         </Sequence>
       )}
-      {values.map((f, i) => {
+      {values.map((_, i) => {
         const index = i / values.length + rotation;
+        const angle = index * Math.PI * 2;
+        const facing = Math.cos(angle);
+        // HTML-in-canvas can paint the back of a label despite backfaceVisibility.
+        if (facing < 0) {
+          return null;
+        }
 
         const thisIndex = (i + Number(value)) % values.length;
-        const zPosition = Math.cos(index * -Math.PI * 2) * radius;
-        const y = Math.sin(index * Math.PI * 2) * radius;
-        const r = interpolate(index, [0, 1], [0, Math.PI * 2]);
+        const zPosition = facing * radius;
+        const y = Math.sin(angle) * radius;
 
         return (
           <AbsoluteFill
@@ -87,7 +92,7 @@ export const Wheel: React.FC<{
             style={{
               justifyContent: "center",
               fontSize: 65,
-              transform: `translateZ(${zPosition}px) translateY(${y}px) rotateX(${r}deg)`,
+              transform: `translateZ(${zPosition}px) translateY(${y}px) rotateX(${angle}deg)`,
               backfaceVisibility: "hidden",
               perspective: 1000,
               color:
@@ -100,7 +105,7 @@ export const Wheel: React.FC<{
           >
             <div
               style={{
-                transform: `rotateX(-${r}rad)`,
+                transform: `rotateX(-${angle}rad)`,
                 backfaceVisibility: "hidden",
                 textAlign: "right",
                 lineHeight: 1,
